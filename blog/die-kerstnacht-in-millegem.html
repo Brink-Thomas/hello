@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="generator" content="Pebble">
+  <title>Die kerstnacht in Millegem – On the path to freedom</title>
+  <meta name="description" content="Het oude mooie kerkje zat vol die kerstnacht. Er was geen stoel meer vrij. Honderden kaarsjes brandden, het orgel werd bespeeld en vanuit de kerststal keek de heilige familie toe hoe mensen kwamen om te horen, te zien, te proeven...">
+  <link rel="icon" href="../assets/images/favicon.png">
+  <link rel="stylesheet" href="../global.css">
+  <link rel="stylesheet" href="../theme.css">
+</head>
+<body class="is-post">
+  <!-- Made with Pebble. Pebble edits site.json and rewrites this file from it. -->
+  <header class="site-header">
+    <section class="page-section">
+      <div class="section-columns">
+        <div class="section-column">
+          <div class="block block-site-title">
+            <a class="site-title" href="../index.html"><span class="site-title__name">On the path to freedom</span></a>
+          </div>
+          <div class="block block-embed">
+            <nav class="p2f-nav" aria-label="Hoofdmenu">
+  <input class="p2f-nav__toggle" type="checkbox" id="p2f-nav-toggle" aria-label="Menu openen">
+  <label class="p2f-nav__burger" for="p2f-nav-toggle" aria-hidden="true"><span></span><span></span><span></span></label>
+  <ul class="p2f-menu">
+    <li class="p2f-menu__item"><a class="p2f-menu__link" href="index.html" data-p2f-match="index.html">Home</a></li>
+    <li class="p2f-menu__item p2f-menu__item--sub"><a class="p2f-menu__link" href="mijn-verhalen.html" data-p2f-match="mijn-verhalen.html op-de-vlucht.html onderweg.html in-de-vrijheid.html blog/">Mijn verhalen <span class="p2f-caret" aria-hidden="true">&#9662;</span></a>
+      <ul class="p2f-submenu">
+        <li><a href="op-de-vlucht.html">Op de vlucht</a></li>
+        <li><a href="onderweg.html">Onderweg</a></li>
+        <li><a href="in-de-vrijheid.html">In de vrijheid</a></li>
+      </ul>
+    </li>
+    <li class="p2f-menu__item"><a class="p2f-menu__link" href="contact.html" data-p2f-match="contact.html">Contact</a></li>
+    <li class="p2f-menu__item p2f-menu__item--search">
+      <details class="p2f-search">
+        <summary class="p2f-menu__link" aria-label="Zoeken"><svg viewBox="0 0 512 512" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M505 442.7 405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg></summary>
+        <form class="p2f-search__form" action="zoeken.html" method="get" role="search">
+          <input class="p2f-search__input" type="search" name="q" placeholder="Zoeken..." aria-label="Zoeken">
+          <button class="p2f-search__button" type="submit" aria-label="Zoeken"><svg viewBox="0 0 512 512" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M505 442.7 405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg></button>
+        </form>
+      </details>
+    </li>
+    <li class="p2f-menu__item p2f-menu__item--cta"><a class="p2f-cta" href="mozaiek.html">Verhalenbundel Mozaïek</a></li>
+  </ul>
+</nav>
+<script>
+/* On the path to freedom: small enhancements on top of Pebble's static pages.
+   Everything still works without JavaScript; this only adds the finishing touches. */
+(function () {
+  var MONTHS = ['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
+  var SHORT = ['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'];
+  var css = document.querySelector('link[href$="global.css"]');
+  var root = css ? css.getAttribute('href').replace(/global\.css$/, '') : '';
+  var here = location.pathname.split('/').pop() || 'index.html';
+  var inBlog = /\/blog\//.test(location.pathname);
+  var key = inBlog ? 'blog/' : here;
+  function parts(iso) { var p = iso.split('-'); return { y: +p[0], m: +p[1] - 1, d: +p[2] }; }
+
+  function init() {
+    var nav = document.querySelector('.p2f-nav');
+    if (nav) {
+      // Pebble publishes embed code as written: give links the "../" on blog pages
+      if (root) nav.querySelectorAll('a[href]').forEach(function (a) {
+        var h = a.getAttribute('href'); if (!/^(https?:|mailto:|#|\/)/.test(h)) a.setAttribute('href', root + h);
+      });
+      var form = nav.querySelector('form'); if (form && root) form.setAttribute('action', root + 'zoeken.html');
+      nav.querySelectorAll('[data-p2f-match]').forEach(function (a) {
+        if (a.getAttribute('data-p2f-match').split(' ').indexOf(key) > -1) { a.setAttribute('aria-current', 'page'); a.parentNode.classList.add('is-active'); }
+      });
+      var details = nav.querySelector('.p2f-search');
+      if (details) details.addEventListener('toggle', function () { if (details.open) details.querySelector('input').focus(); });
+      document.addEventListener('click', function (e) { if (details && details.open && !details.contains(e.target)) details.open = false; });
+    }
+    document.body.classList.add('p2f-page-' + (inBlog ? 'post' : here.replace('.html', '')));
+
+    // Dutch dates
+    document.querySelectorAll('time.blog-card__date').forEach(function (t) {
+      var d = parts(t.getAttribute('datetime')); t.textContent = d.d + ' ' + SHORT[d.m] + ' ' + d.y;
+    });
+    var ph = document.querySelector('.post-header__date time');
+    if (ph) { var d = parts(ph.getAttribute('datetime')); ph.textContent = 'Gepubliceerd op ' + d.d + ' ' + MONTHS[d.m] + ' ' + d.y; }
+
+    var feed = document.querySelector('.blog-feed');
+    if (!feed) return;
+    var cards = Array.prototype.slice.call(feed.querySelectorAll('.blog-card'));
+    if (here === 'zoeken.html') return; // the search script filters the feed
+    if (here === 'mijn-verhalen.html') paginate(feed, cards, 20, true);
+    else if (here === 'index.html') paginate(feed, cards, 6, false);
+  }
+
+  // Pages of N stories (+ month headings), like the old website.
+  function paginate(feed, cards, per, months) {
+    var total = Math.ceil(cards.length / per);
+    var pager = document.createElement('nav');
+    pager.className = 'p2f-pager'; pager.setAttribute('aria-label', 'Blog pagina\'s');
+    feed.parentNode.appendChild(pager);
+    function show(page, scroll) {
+      feed.querySelectorAll('.p2f-month').forEach(function (m) { m.remove(); });
+      var last = '';
+      cards.forEach(function (c, i) {
+        var on = i >= (page - 1) * per && i < page * per;
+        c.hidden = !on;
+        if (on && months) {
+          var d = parts(c.querySelector('time').getAttribute('datetime'));
+          var label = MONTHS[d.m].charAt(0).toUpperCase() + MONTHS[d.m].slice(1) + ' ' + d.y;
+          if (label !== last) { var h = document.createElement('div'); h.className = 'p2f-month'; h.textContent = label; feed.insertBefore(h, c); last = label; }
+        }
+      });
+      var html = '';
+      for (var p = 1; p <= total; p++) html += '<a href="#" data-page="' + p + '"' + (p === page ? ' aria-current="page"' : '') + '>' + p + '</a>';
+      if (page < total) html += '<a href="#" class="p2f-pager__next" data-page="' + (page + 1) + '" aria-label="Volgende pagina">&rsaquo;</a>';
+      if (page > 1) html = '<a href="#" class="p2f-pager__prev" data-page="' + (page - 1) + '" aria-label="Vorige pagina">&lsaquo;</a>' + html;
+      pager.innerHTML = total > 1 ? html : '';
+      if (scroll) feed.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      history.replaceState(null, '', page > 1 ? '#pagina-' + page : location.pathname + location.search);
+    }
+    pager.addEventListener('click', function (e) {
+      var a = e.target.closest('a[data-page]'); if (!a) return;
+      e.preventDefault(); show(+a.getAttribute('data-page'), true);
+    });
+    var m = location.hash.match(/pagina-(\d+)/);
+    show(m ? Math.min(total, +m[1]) : 1, false);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
+
+          </div>
+        </div>
+      </div>
+    </section>
+  </header>
+
+  <main class="site-main" id="main">
+    <header class="post-header">
+      <p class="post-header__date"><time datetime="2024-12-21">21 December 2024</time></p>
+      <h1 class="post-header__title">Die kerstnacht in Millegem</h1>
+      <figure class="post-header__cover"><img src="../assets/images/scherm-afbeelding-2024-12-15-om-16-22-14.jpg" alt=""></figure>
+    </header>
+    <section class="page-section">
+      <div class="section-columns">
+        <div class="section-column">
+          <section class="block block-text">
+            <div class="block-text__content rich-text"><p class="text-small"><a href="../index.html">Home</a> » <a href="../mijn-verhalen.html">Mijn verhalen</a> » <a href="../onderweg.html">Onderweg</a> » Die kerstnacht in Millegem</p></div>
+          </section>
+        </div>
+      </div>
+    </section>
+    <section class="page-section">
+      <div class="section-columns">
+        <div class="section-column">
+          <section class="block block-text">
+            <div class="block-text__content rich-text"><p>Het oude mooie kerkje zat vol die kerstnacht. Er was geen stoel meer vrij. Honderden kaarsjes brandden, het orgel werd bespeeld en vanuit de kerststal keek de heilige familie toe hoe mensen kwamen om te horen, te zien, te proeven...</p></div>
+          </section>
+        </div>
+      </div>
+    </section>
+    <section class="page-section">
+      <div class="section-columns" style="--columns:33fr 67fr">
+        <div class="section-column">
+          <figure class="block block-image" style="--block-radius:0px">
+            <div class="block-image__media"><img src="../assets/images/scherm-afbeelding-2024-12-15-om-16-22-14.jpg" alt="Photo" loading="lazy"></div>
+          </figure>
+          <section class="block block-text">
+            <div class="block-text__content rich-text"><p>Illustratie © Stijn Van Elst</p></div>
+          </section>
+        </div>
+        <div class="section-column">
+          <section class="block block-text">
+            <div class="block-text__content rich-text"><p>Vanuit mijn hoekje kon ik mensen zien. Verbaasd zag ik hoeveel mensen er gekomen waren. Verwonderd keek ik naar hun verwachting en afwachting. <em>Wat gaat er vanavond gebeuren</em>, kon ik aflezen op gezichten. Vanuit mijn hoekje kon ik mensen horen. Ik hoorde mensen meezingen met de bekende kerstliederen. Ik hoorde ook mensen stil zijn en de stilte was veelzeggend. De stilte liet de dingen op hun plaats aankomen. In de harten.</p><p>Ik zag de mensen luisteren. Luisteren naar de klanken van het orgel, de piano, de stemmen van de zangers en de klarinet. En ik zag, hoorde en voelde de mensen luisteren. Luisteren naar de woorden, naar <em>het</em> Verhaal dat ooit de reden werd dat vandaag dit kerkje vol zat met mensen, die het wilden horen.</p><p>Ik zag die jonge vrouw. Na de viering ging ze niet meteen weg, en ook niet direct naar de Glühwein. Ze liep naar het hoekje waar ik zat en kocht een kaarsje dat ze aanstak. Ze prevelde wat woorden en boog in de richting van een beeld van Maria, de moeder met het kind. Ik keek of Maria toekeek en glimlachte, maar er veranderde niets aan het gezicht van het beeld. De vrouw keek naar mij en ik lachte haar toe. Ze lachte terug. De lach veranderde  haar gezicht. Wat een mooie vrouw. <em>Wat was dit een mooie avond</em>, fluisterde ze me toe en ze ging weg. Liet mij staan met vragen over haar. <em>Waarom was jij hier en wat heb je gezegd tegen Maria? En wat vanavond heeft jou geraakt?</em></p></div>
+          </section>
+        </div>
+      </div>
+    </section>
+    <section class="page-section">
+      <div class="section-columns">
+        <div class="section-column">
+          <section class="block block-text">
+            <div class="block-text__content rich-text"><p>En dan die oude man met zijn rollator. Hij kwam naast me staan. Alsof we elkaar kenden begon hij te praten. <em>Ik kom alle jaren naar de kerstmis hier , alle jaren. Maar dit, dat maak je maar één keer in je leven mee</em>. Zijn ogen straalden. Hij keek of hij er maar niet genoeg van kon krijgen. En toen de vraag: <em>wie zijn jullie eigenlijk? Een groep vrienden of zo, of van een andere parochie? </em>Ik dacht even na over de vraag. Op beide mogelijke antwoorden zou ik ja kunnen zeggen. De mensen die meewerkten in het programma zijn eigenlijk een groep vrienden. En we zijn ook met zijn allen van een soort 'andere parochie'. Maar het leek me niet het antwoord dat ik moest geven. <em>We zijn christenen die vanavond hier in deze kerk kerstavond met de mensen hier wilden vieren. 'Fantastisch!'</em> zei hij. <em>Samen God vieren, want God is voor ons allemaal dezelfde. 'Amen'</em> heb ik gezegd. Toen hij er achter kwam dat we van een Protestantse 'parochie' bleken te zijn, leek hij blij, want de Protestanten die hadden het tenminste begrepen. Wat we hadden begrepen, begreep ik niet, maar het was een compliment.</p><p>Nog meer mensen, nog meer indrukken. Ik zag mensen uit onze 'parochie'  in gesprek gaan met de lokale mensen aanwezig in deze kerk. De domineesvrouw sprak met de psycholoog, de jonge studente met de oudere man van 70. Het jonge zangertje deelde peperkoeken hartjes uit en stal zo voor de tweede keer de harten van iedereen. En de jongens ontbrandden kaarsen, maakten Glühwein, sleepten met de piano, reden heen en weer voor een vergeten verlengkabel, deelden bijbels uit. En ondertussen sliep het zevenjarige engeltje op de stoelen in de kerk alsof ze in haar bedje lag, vertrouwd tussen de geluiden van kerstmuziek en geroezemoes.</p><p>En dan de evangelist.</p><p>Nog steeds de evangelist die ooit op de pleintjes van de groot Antwerpen maar één ding wilde en dat was mensen bereiken met het eenvoudige maar meest belangrijke evangelie, dat Jezus Gods Zoon mens werd om ons mensen te redden voor eeuwig.</p><p>Deze kerstnacht in de kerk die qua architectuur en uitstraling zijn hart had gestolen. Niet in de grote stad, waar jarenlang zijn hart en werkterrein lag maar in de dorpen waar hij woont en zich integreert met de wens om iedereen die op zijn pad komt, nog steeds te vertellen wat het goede nieuws is. Omringd door zijn team, zijn vrienden, zijn 'parochie', die mee zijn in dit verhaal en snappen dat dit op kerstavond het mooiste is wat je kunt doen.</p><p>De jonge vrouw, de oude man met de rollator, de psycholoog, de organist, de evangelist, de mensen, de schrijfster, allemaal waren ze samen omdat het nieuws dat de redder gekomen is er voor hen toe doet. Maria met het kind, de heilige familie in de stal... zij waren daar niet echt. Maar de Redder om wie de hele avond ging, die was er wel. En Hij keek toe en ging naar binnen, Hij zong mee, Hij luisterde mee en Hij ging mee en bleef bij de mensen toen ze weer weggingen en de klanken, de kaarsen, de woorden, de wijn deel werden van een mooie warme herinnering. </p><p>Kerstavond in Millegem 2018</p></div>
+          </section>
+        </div>
+      </div>
+    </section>
+    <section class="page-section">
+      <div class="section-columns" style="--columns:50fr 50fr">
+        <div class="section-column">
+          <section class="block block-text">
+            <div class="block-text__content rich-text"><p><a href="../blog/maria.html">« Maria</a></p></div>
+          </section>
+        </div>
+        <div class="section-column">
+          <section class="block block-text">
+            <div class="block-text__content rich-text"><p class="align-right"><a href="../blog/weerspiegeling.html">Weerspiegeling »</a></p></div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <section class="page-section page-section--filled" style="--section-bg:#cacaca">
+      <div class="section-columns section-columns--bottom" style="--columns:50fr 50fr">
+        <div class="section-column">
+          <div class="block block-embed">
+            <a class="p2f-top" href="#main" aria-label="Naar boven"><span>TOP</span></a>
+<div class="p2f-share">
+  <a class="p2f-share__btn p2f-share__btn--facebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.thepath2freedom.org%2F" target="_blank" rel="nofollow noopener noreferrer" aria-label="Delen op Facebook"><svg viewBox="0 0 320 512" width="10" height="18" aria-hidden="true"><path fill="currentColor" d="M279.1 288l14.2-92.7h-88.9v-60.1c0-25.4 12.4-50.1 52.2-50.1h40.4V6.3S260.4 0 225.4 0c-73.2 0-121.1 44.4-121.1 124.7v70.6H22.9V288h81.4v224h100.2V288z"/></svg></a>
+  <a class="p2f-share__btn p2f-share__btn--linkedin" href="https://www.linkedin.com/shareArticle?mini=true&amp;url=https%3A%2F%2Fwww.thepath2freedom.org%2F" target="_blank" rel="nofollow noopener noreferrer" aria-label="Delen op LinkedIn"><svg viewBox="0 0 448 512" width="15" height="17" aria-hidden="true"><path fill="currentColor" d="M100.3 448H7.4V148.9h92.9zM53.8 108.1C24.1 108.1 0 83.5 0 53.8a53.8 53.8 0 0 1 107.6 0c0 29.7-24.1 54.3-53.8 54.3zM447.9 448h-92.7V302.4c0-34.7-.7-79.2-48.3-79.2-48.3 0-55.7 37.7-55.7 76.7V448h-92.8V148.9h89.1v40.8h1.3c12.4-23.5 47.6-39.6 97.7-39.6 94 0 111.3 61.9 111.3 142.3V448z"/></svg></a>
+</div>
+<script>
+/* Share the page the visitor is on (the links above share the homepage without JavaScript). */
+(function () {
+  var u = encodeURIComponent(location.href);
+  var fb = document.querySelector('.p2f-share__btn--facebook'), li = document.querySelector('.p2f-share__btn--linkedin');
+  if (fb) fb.href = 'https://www.facebook.com/sharer/sharer.php?u=' + u;
+  if (li) li.href = 'https://www.linkedin.com/shareArticle?mini=true&url=' + u;
+  var top = document.querySelector('.p2f-top');
+  if (top) top.addEventListener('click', function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+})();
+</script>
+
+          </div>
+          <section class="block block-text">
+            <div class="block-text__content rich-text"><p>© 2026 On the path to freedom</p></div>
+          </section>
+        </div>
+        <div class="section-column">
+          <section class="block block-text">
+            <div class="block-text__content rich-text"><p class="align-right text-small">design by Willy Verbruggen</p></div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </footer>
+</body>
+</html>

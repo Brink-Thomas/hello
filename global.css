@@ -1,30 +1,31 @@
+@import url("https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;600;700&display=swap");
 /* Made by Pebble from your Site Settings. Pebble rewrites this file:
    put your own CSS in theme.css instead (Site Settings → Advanced). */
 :root {
-  --primary-color: #b85c38;
-  --secondary-color: #6b8b4f;
-  --border-radius: 14px;
-  --font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
-  --block-spacing: 16px;
+  --primary-color: #e26f6f;
+  --secondary-color: #c42727;
+  --border-radius: 8px;
+  --font-family: "Raleway", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --block-spacing: 15px;
   --text-title-font: var(--font-family);
-  --text-title-size: 48px;
-  --text-title-line-height: 1.15;
-  --text-title-weight: 700;
+  --text-title-size: 38px;
+  --text-title-line-height: 1.3;
+  --text-title-weight: 400;
   --text-heading-font: var(--font-family);
-  --text-heading-size: 36px;
-  --text-heading-line-height: 1.2;
-  --text-heading-weight: 600;
+  --text-heading-size: 30px;
+  --text-heading-line-height: 1.3;
+  --text-heading-weight: 400;
   --text-subheading-font: var(--font-family);
-  --text-subheading-size: 24px;
+  --text-subheading-size: 22px;
   --text-subheading-line-height: 1.3;
-  --text-subheading-weight: 600;
+  --text-subheading-weight: 400;
   --text-paragraph-font: var(--font-family);
-  --text-paragraph-size: 18px;
-  --text-paragraph-line-height: 1.65;
+  --text-paragraph-size: 15px;
+  --text-paragraph-line-height: 1.6;
   --text-paragraph-weight: 400;
   --text-small-font: var(--font-family);
-  --text-small-size: 14px;
-  --text-small-line-height: 1.5;
+  --text-small-size: 13px;
+  --text-small-line-height: 1.6;
   --text-small-weight: 400;
 }
 
@@ -128,6 +129,7 @@ img { max-width: 100%; }
 .page-section--light .rich-text, .page-section--light .rich-text h1, .page-section--light .rich-text h2,
 .page-section--light .rich-text h3, .page-section--light .block-image__caption { color: #fff; }
 .page-section--light .rich-text a { color: #fff; }
+.page-section--light .rich-text blockquote { color: rgba(255, 255, 255, .85); border-left-color: rgba(255, 255, 255, .6); }
 .page-section--light .block-button__link--secondary { color: #fff; border-color: rgba(255, 255, 255, .85); }
 .page-section--light .block-button__link--secondary:hover { background: rgba(255, 255, 255, .15); }
 .page-section--light .section-column--filled { color: var(--text-color); }
