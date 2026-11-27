@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="generator" content="Pebble">
+  <title>De route van rust (de Vennbahn) – On the path to freedom</title>
+  <meta name="description" content="‘Kom aan’ fluister ik mezelf toe. De eerste helling van een hele week. Ik trap en voel na drie trappen al mijn hart in mijn keel kloppen en mijn lijf is van top tot teen in beweging om mijzelf met fiets en bagage omhoog te duwen. De top lijkt ver weg als je bij elke trap weerstand voelt. ‘Kom aan’, hoor ik mijn fietsmaatje roepen. ‘Je kunt het’. Het lukt, enkele minuten later fietsen we minder ste">
+  <link rel="icon" href="../assets/images/favicon.png">
+  <link rel="stylesheet" href="../global.css">
+  <link rel="stylesheet" href="../theme.css">
+</head>
+<body class="is-post">
+  <!-- Made with Pebble. Pebble edits site.json and rewrites this file from it. -->
+  <header class="site-header">
+    <section class="page-section">
+      <div class="section-columns">
+        <div class="section-column">
+          <div class="block block-site-title">
+            <a class="site-title" href="../index.html"><span class="site-title__name">On the path to freedom</span></a>
+          </div>
+          <div class="block block-embed">
+            <nav class="p2f-nav" aria-label="Hoofdmenu">
+  <input class="p2f-nav__toggle" type="checkbox" id="p2f-nav-toggle" aria-label="Menu openen">
+  <label class="p2f-nav__burger" for="p2f-nav-toggle" aria-hidden="true"><span></span><span></span><span></span></label>
+  <ul class="p2f-menu">
+    <li class="p2f-menu__item"><a class="p2f-menu__link" href="index.html" data-p2f-match="index.html">Home</a></li>
+    <li class="p2f-menu__item p2f-menu__item--sub"><a class="p2f-menu__link" href="mijn-verhalen.html" data-p2f-match="mijn-verhalen.html op-de-vlucht.html onderweg.html in-de-vrijheid.html blog/">Mijn verhalen <span class="p2f-caret" aria-hidden="true">&#9662;</span></a>
+      <ul class="p2f-submenu">
+        <li><a href="op-de-vlucht.html">Op de vlucht</a></li>
+        <li><a href="onderweg.html">Onderweg</a></li>
+        <li><a href="in-de-vrijheid.html">In de vrijheid</a></li>
+      </ul>
+    </li>
+    <li class="p2f-menu__item"><a class="p2f-menu__link" href="contact.html" data-p2f-match="contact.html">Contact</a></li>
+    <li class="p2f-menu__item p2f-menu__item--search">
+      <details class="p2f-search">
+        <summary class="p2f-menu__link" aria-label="Zoeken"><svg viewBox="0 0 512 512" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M505 442.7 405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg></summary>
+        <form class="p2f-search__form" action="zoeken.html" method="get" role="search">
+          <input class="p2f-search__input" type="search" name="q" placeholder="Zoeken..." aria-label="Zoeken">
+          <button class="p2f-search__button" type="submit" aria-label="Zoeken"><svg viewBox="0 0 512 512" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M505 442.7 405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg></button>
+        </form>
+      </details>
+    </li>
+    <li class="p2f-menu__item p2f-menu__item--cta"><a class="p2f-cta" href="mozaiek.html">Verhalenbundel Mozaïek</a></li>
+  </ul>
+</nav>
+<script>
+/* On the path to freedom: small enhancements on top of Pebble's static pages.
+   Everything still works without JavaScript; this only adds the finishing touches. */
+(function () {
+  var MONTHS = ['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
+  var SHORT = ['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'];
+  var css = document.querySelector('link[href$="global.css"]');
+  var root = css ? css.getAttribute('href').replace(/global\.css$/, '') : '';
+  var here = location.pathname.split('/').pop() || 'index.html';
+  var inBlog = /\/blog\//.test(location.pathname);
+  var key = inBlog ? 'blog/' : here;
+  function parts(iso) { var p = iso.split('-'); return { y: +p[0], m: +p[1] - 1, d: +p[2] }; }
+
+  function init() {
+    var nav = document.querySelector('.p2f-nav');
+    if (nav) {
+      // Pebble publishes embed code as written: give links the "../" on blog pages
+      if (root) nav.querySelectorAll('a[href]').forEach(function (a) {
+        var h = a.getAttribute('href'); if (!/^(https?:|mailto:|#|\/)/.test(h)) a.setAttribute('href', root + h);
+      });
+      var form = nav.querySelector('form'); if (form && root) form.setAttribute('action', root + 'zoeken.html');
+      nav.querySelectorAll('[data-p2f-match]').forEach(function (a) {
+        if (a.getAttribute('data-p2f-match').split(' ').indexOf(key) > -1) { a.setAttribute('aria-current', 'page'); a.parentNode.classList.add('is-active'); }
+      });
+      var details = nav.querySelector('.p2f-search');
+      if (details) details.addEventListener('toggle', function () { if (details.open) details.querySelector('input').focus(); });
+      document.addEventListener('click', function (e) { if (details && details.open && !details.contains(e.target)) details.open = false; });
+    }
+    document.body.classList.add('p2f-page-' + (inBlog ? 'post' : here.replace('.html', '')));
+
+    // Dutch dates
+    document.querySelectorAll('time.blog-card__date').forEach(function (t) {
+      var d = parts(t.getAttribute('datetime')); t.textContent = d.d + ' ' + SHORT[d.m] + ' ' + d.y;
+    });
+    var ph = document.querySelector('.post-header__date time');
+    if (ph) { var d = parts(ph.getAttribute('datetime')); ph.textContent = 'Gepubliceerd op ' + d.d + ' ' + MONTHS[d.m] + ' ' + d.y; }
+
+    var feed = document.querySelector('.blog-feed');
+    if (!feed) return;
+    var cards = Array.prototype.slice.call(feed.querySelectorAll('.blog-card'));
+    if (here === 'zoeken.html') return; // the search script filters the feed
+    if (here === 'mijn-verhalen.html') paginate(feed, cards, 20, true);
+    else if (here === 'index.html') paginate(feed, cards, 6, false);
+  }
+
+  // Pages of N stories (+ month headings), like the old website.
+  function paginate(feed, cards, per, months) {
+    var total = Math.ceil(cards.length / per);
+    var pager = document.createElement('nav');
+    pager.className = 'p2f-pager'; pager.setAttribute('aria-label', 'Blog pagina\'s');
+    feed.parentNode.appendChild(pager);
+    function show(page, scroll) {
+      feed.querySelectorAll('.p2f-month').forEach(function (m) { m.remove(); });
+      var last = '';
+      cards.forEach(function (c, i) {
+        var on = i >= (page - 1) * per && i < page * per;
+        c.hidden = !on;
+        if (on && months) {
+          var d = parts(c.querySelector('time').getAttribute('datetime'));
+          var label = MONTHS[d.m].charAt(0).toUpperCase() + MONTHS[d.m].slice(1) + ' ' + d.y;
+          if (label !== last) { var h = document.createElement('div'); h.className = 'p2f-month'; h.textContent = label; feed.insertBefore(h, c); last = label; }
+        }
+      });
+      var html = '';
+      for (var p = 1; p <= total; p++) html += '<a href="#" data-page="' + p + '"' + (p === page ? ' aria-current="page"' : '') + '>' + p + '</a>';
+      if (page < total) html += '<a href="#" class="p2f-pager__next" data-page="' + (page + 1) + '" aria-label="Volgende pagina">&rsaquo;</a>';
+      if (page > 1) html = '<a href="#" class="p2f-pager__prev" data-page="' + (page - 1) + '" aria-label="Vorige pagina">&lsaquo;</a>' + html;
+      pager.innerHTML = total > 1 ? html : '';
+      if (scroll) feed.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      history.replaceState(null, '', page > 1 ? '#pagina-' + page : location.pathname + location.search);
+    }
+    pager.addEventListener('click', function (e) {
+      var a = e.target.closest('a[data-page]'); if (!a) return;
+      e.preventDefault(); show(+a.getAttribute('data-page'), true);
+    });
+    var m = location.hash.match(/pagina-(\d+)/);
+    show(m ? Math.min(total, +m[1]) : 1, false);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
+
+          </div>
+        </div>
+      </div>
+    </section>
+  </header>
+
+  <main class="site-main" id="main">
+    <header class="post-header">
+      <p class="post-header__date"><time datetime="2025-06-10">10 June 2025</time></p>
+      <h1 class="post-header__title">De route van rust (de Vennbahn)</h1>
+      <figure class="post-header__cover"><img src="../assets/images/pxl-20250603-115248559-raw-01-mp-cover.jpg" alt=""></figure>
+    </header>
+    <section class="page-section">
+      <div class="section-columns">
+        <div class="section-column">
+          <section class="block block-text">
+            <div class="block-text__content rich-text"><p class="text-small"><a href="../index.html">Home</a> » <a href="../mijn-verhalen.html">Mijn verhalen</a> » <a href="../in-de-vrijheid.html">In de vrijheid</a> » De route van rust (de Vennbahn)</p></div>
+          </section>
+        </div>
+      </div>
+    </section>
+    <section class="page-section">
+      <div class="section-columns">
+        <div class="section-column">
+          <section class="block block-text">
+            <div class="block-text__content rich-text"><p>‘Kom aan’ fluister ik mezelf toe. De eerste helling van een hele week. Ik trap en voel na drie trappen al mijn hart in mijn keel kloppen en mijn lijf is van top tot teen in beweging om mijzelf met fiets en bagage omhoog te duwen. De top lijkt ver weg als je bij elke trap weerstand voelt. ‘Kom aan’,  hoor ik mijn fietsmaatje roepen. ‘Je kunt het’. Het lukt, enkele minuten later fietsen we minder steil en wordt het gebonk van mijn hart langzaam rustiger.</p><p>‘Dat was een 10%er’ , hoor ik hem zeggen naast mij. Tien procent zegt me niet veel, het voelde als 200% maar ik besluit me niet te laten kennen. Terwijl mijn vriend me wijst op een rode wouw in de lucht, die ik adembenemend mooi zie zweven over de wind - wat lijkt zweven opeens veel makkelijker dan een berg op fietsen- voel ik dat ik mijn ademhaling onder controle krijg.  Het landschap wordt alleen maar mooier, ik voel me dichter bij de hemel, de schone lucht in mijn longen geeft me het verlangen naar meer en ondertussen voel ik dat mijn fiets vanzelf onder mij naar beneden rijdt. Dankbaar voor een helm en handremmen die me iets van veiligheid bieden, voel ik me als de rode wouw die zich gewoon laat meegolven op de thermieken van de wind, terwijl ik de 10%er nu naar beneden doe. Toegegeven dat ik ook hier af en toe vermoed dat het 200% is.</p></div>
+          </section>
+          <figure class="block block-image" style="--block-radius:0px">
+            <div class="block-image__media"><img src="../assets/images/pxl-20250603-115248559-raw-01-mp-cover.jpg" alt="Photo" loading="lazy"></div>
+          </figure>
+          <section class="block block-text">
+            <div class="block-text__content rich-text"><p>Het is het begin van een paar dagen fietsen over de Vennbahn. De Vennbahn is een oude spoorlijn vanuit Luxemburg (Troisvierges) naar Duitsland (Aachen) waar een fietspad over/naast is gelegd. Het is een glooiend landschap, met stijgingen en dalingen van gemiddeld 4 a 5 % en enkele uitschieters van 10%. Gelukkig blijken die 10%ers de uitzondering, waardoor de hellingen waarbij mijn hart in mijn keel klopt, beperkt blijven.</p><p>Het is bijzonder. Het fietspad is comfortabel, waardoor fietsen een samenspel wordt  van bewegen en waarnemen. Terwijl je lichaam in beweging is, en je zou denken dat je moe wordt, kom je te midden in de natuur waar bomen, bloemen, vogels, soms een konijntje en zelfs een baby-reetje, de zon, de wind, de wolken in de rust.</p><p>Ik probeer alle bloemen die ik zie te benoemen. Gele brem, klaprozen, lupines, heide, grassoorten, vingerhoedskruid, en zoveel kleuren. Ondertussen zien we roofvogels, de rode wouw, buizerds, valkjes en horen en zien we talloze andere vogels, zoals de gele kwikstaart, meesjes, vinkjes, merels, distelvinken. Het ‘lawaai’ van de natuur is een concert dat de beste componist nog niet gecomponeerd heeft.  We zien een ree met haar jong op het fietspad en ze ziet ons ook waardoor ze snel het bos in vlucht.  </p><p>Het lijkt eindeloos. De route van rust. Zelfs met kilometers klimmen in je benen, is er de rust en de vrede. Even zijn al die stadsproblemen ver weg. Even is er geen oorlog in de buurt, even is er geen ziekte, even is er niet die drukte van allerlei mensen onderweg naar ergens en zonder geduld. Even is er vrede, rust, harmonie en zijn mijn enige lichte gevoelens van heimwee enkel die naar mijn geliefden, mijn kinderen, kleinkind en ouders, van wie ik gewoon zou willen dat ze dit ook konden meemaken. Mijn ouders die mij vroeger meenamen op wandelingen en fietstochtjes op de Veluwe of in het Sauerland, waarbij ze dan liedjes zongen om het toch maar vol te houden, mijn kinderen met wie we vroeger in het bos stokken liepen te zoeken die dan vervolgens mee naar huis gingen tot ze vergeten in de garage lagen en ik ze met de vuilkar meegaf. Mijn kleindochtertje dat alles nog mag ontdekken en nu al vanuit de kinderwagen verwonderd naar de wind in de bomen boven zich kijkt.</p><p>Hoe hoger we klimmen met de fiets op de Vennbahn, hoe dichter bij de hemel. Logischer kan het niet, maar het voelt ook zo. Terwijl je de drukte van het leven even mag achterlaten, komt de rust van de hemel in je hart. Ik zou wel boven willen blijven, denk ik af en toe, maar tegelijk is het naar beneden fietsen als vliegen en de ultieme beloning van het klimwerk.</p></div>
+          </section>
+        </div>
+      </div>
+    </section>
+    <section class="page-section">
+      <div class="section-columns" style="--columns:50fr 50fr">
+        <div class="section-column">
+          <figure class="block block-image" style="--block-radius:0px">
+            <div class="block-image__media"><img src="../assets/images/pxl-20250603-182155878-raw-01-cover-1.jpg" alt="Photo" loading="lazy"></div>
+          </figure>
+        </div>
+        <div class="section-column">
+          <figure class="block block-image" style="--block-radius:0px">
+            <div class="block-image__media"><img src="../assets/images/pxl-20250603-123455106-raw-01-cover.jpg" alt="Photo" loading="lazy"></div>
+          </figure>
+        </div>
+      </div>
+    </section>
+    <section class="page-section">
+      <div class="section-columns">
+        <div class="section-column">
+          <section class="block block-text">
+            <div class="block-text__content rich-text"><p>Aan het einde van de route van rust komt weer de onrust. Hoe dichter bij het eindpunt, het dal in Aken, hoe drukker. Er zijn meer mensen, er zijn weer auto’s, er zijn huizen, beton, steen. Er zijn stoplichten, er is geroep en getoeter. <br>En daar waar ik de vrede van de hemel zo diep ervaren heb, ontdek ik ook weer de onvrede van de wereld waarin we leven. Als we op de trein naar huis stappen, ontmoeten we een jonge vluchteling. Die dag aangekomen in Europa uit Sudan. Hij wordt zonder treinticket en paspoort uit de trein gezet in een dorp dat ik, geboren en getogen in dit land, tot voor deze dag nog nooit gezien had. Met tranen in zijn ogen vertelt hij wat zijn doel is. Hij is op zoek naar een vluchtelingencentrum. Ik voel mijn hart weer in mijn keel kloppen. Die jongen is niet ouder dan mijn zonen. Mijn zonen zijn aan het werken om hun academiejaar goed te volbrengen en hij komt net aan uit Sudan, gevlucht voor honger en geweld. Zijn moeder zit niet op de fiets dichtbij de hemel, maar zit misschien wel op haar knieën de hemel te smeken dat iemand omkijkt naar haar zoon. We helpen hem op weg. De trein, het ticket, een adres in Brussel. Hij helpt me om mijn zware fiets de trap op te tillen in het oude stationnetje waar geen lift is. We nemen afscheid en fietsen zelf nog een aantal kilometers om die vooral niet met de trein te moeten doen. We klimmen en dalen weer, soms nog eens een 10%er. Na een aantal dagen fietsen is het al iets gemakkelijker geworden. Verwonderd zie ik weer de rode wouw in de lucht.</p><p>Ik tel mijn zegeningen. Ik zag al die mooie bloemen, vogels, bomen, wolken, de moederree en haar jong, maar ook de jongen zonder moeder. Dat we hem mochten treffen.  De hemel heel dichtbij. God is heel dichtbij. De rust is daar.</p><p>De onrust van de wereld is er nog steeds, maar even 10% klimmen om iets dichter bij de hemel te komen en op die route van rust te komen, dat is iets wat ik elke dag moet doen, zelfs als het aanvoelt als 200%.</p><p><br></p></div>
+          </section>
+        </div>
+      </div>
+    </section>
+    <section class="page-section">
+      <div class="section-columns" style="--columns:50fr 50fr">
+        <div class="section-column">
+          <section class="block block-text">
+            <div class="block-text__content rich-text"><p><a href="../blog/gebed-voor-mijn-kleinkindje.html">« Gebed voor mijn kleinkindje</a></p></div>
+          </section>
+        </div>
+        <div class="section-column">
+          <section class="block block-text">
+            <div class="block-text__content rich-text"><p class="align-right"><a href="../blog/de-libel.html">De libel »</a></p></div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <section class="page-section page-section--filled" style="--section-bg:#cacaca">
+      <div class="section-columns section-columns--bottom" style="--columns:50fr 50fr">
+        <div class="section-column">
+          <div class="block block-embed">
+            <a class="p2f-top" href="#main" aria-label="Naar boven"><span>TOP</span></a>
+<div class="p2f-share">
+  <a class="p2f-share__btn p2f-share__btn--facebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.thepath2freedom.org%2F" target="_blank" rel="nofollow noopener noreferrer" aria-label="Delen op Facebook"><svg viewBox="0 0 320 512" width="10" height="18" aria-hidden="true"><path fill="currentColor" d="M279.1 288l14.2-92.7h-88.9v-60.1c0-25.4 12.4-50.1 52.2-50.1h40.4V6.3S260.4 0 225.4 0c-73.2 0-121.1 44.4-121.1 124.7v70.6H22.9V288h81.4v224h100.2V288z"/></svg></a>
+  <a class="p2f-share__btn p2f-share__btn--linkedin" href="https://www.linkedin.com/shareArticle?mini=true&amp;url=https%3A%2F%2Fwww.thepath2freedom.org%2F" target="_blank" rel="nofollow noopener noreferrer" aria-label="Delen op LinkedIn"><svg viewBox="0 0 448 512" width="15" height="17" aria-hidden="true"><path fill="currentColor" d="M100.3 448H7.4V148.9h92.9zM53.8 108.1C24.1 108.1 0 83.5 0 53.8a53.8 53.8 0 0 1 107.6 0c0 29.7-24.1 54.3-53.8 54.3zM447.9 448h-92.7V302.4c0-34.7-.7-79.2-48.3-79.2-48.3 0-55.7 37.7-55.7 76.7V448h-92.8V148.9h89.1v40.8h1.3c12.4-23.5 47.6-39.6 97.7-39.6 94 0 111.3 61.9 111.3 142.3V448z"/></svg></a>
+</div>
+<script>
+/* Share the page the visitor is on (the links above share the homepage without JavaScript). */
+(function () {
+  var u = encodeURIComponent(location.href);
+  var fb = document.querySelector('.p2f-share__btn--facebook'), li = document.querySelector('.p2f-share__btn--linkedin');
+  if (fb) fb.href = 'https://www.facebook.com/sharer/sharer.php?u=' + u;
+  if (li) li.href = 'https://www.linkedin.com/shareArticle?mini=true&url=' + u;
+  var top = document.querySelector('.p2f-top');
+  if (top) top.addEventListener('click', function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+})();
+</script>
+
+          </div>
+          <section class="block block-text">
+            <div class="block-text__content rich-text"><p>© 2026 On the path to freedom</p></div>
+          </section>
+        </div>
+        <div class="section-column">
+          <section class="block block-text">
+            <div class="block-text__content rich-text"><p class="align-right text-small">design by Willy Verbruggen</p></div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </footer>
+</body>
+</html>
