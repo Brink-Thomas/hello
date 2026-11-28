@@ -1,132 +1,34 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="nl">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="generator" content="Pebble">
   <title>Home – On the path to freedom</title>
   <link rel="icon" href="assets/images/favicon.png">
+  <link rel="canonical" href="https://www.thepath2freedom.org/">
+  <meta property="og:title" content="Home">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.thepath2freedom.org/">
+  <meta property="og:site_name" content="On the path to freedom">
+  <script src="pebble.js" defer></script>
   <link rel="stylesheet" href="global.css">
   <link rel="stylesheet" href="theme.css">
 </head>
-<body class="is-page">
+<body class="is-page page-index" id="top">
   <!-- Made with Pebble. Pebble edits site.json and rewrites this file from it. -->
   <header class="site-header">
-    <section class="page-section">
+    <section class="page-section p2f-header">
       <div class="section-columns">
         <div class="section-column">
           <div class="block block-site-title">
             <a class="site-title" href="index.html"><span class="site-title__name">On the path to freedom</span></a>
           </div>
-          <div class="block block-embed">
-            <nav class="p2f-nav" aria-label="Hoofdmenu">
-  <input class="p2f-nav__toggle" type="checkbox" id="p2f-nav-toggle" aria-label="Menu openen">
-  <label class="p2f-nav__burger" for="p2f-nav-toggle" aria-hidden="true"><span></span><span></span><span></span></label>
-  <ul class="p2f-menu">
-    <li class="p2f-menu__item"><a class="p2f-menu__link" href="index.html" data-p2f-match="index.html">Home</a></li>
-    <li class="p2f-menu__item p2f-menu__item--sub"><a class="p2f-menu__link" href="mijn-verhalen.html" data-p2f-match="mijn-verhalen.html op-de-vlucht.html onderweg.html in-de-vrijheid.html blog/">Mijn verhalen <span class="p2f-caret" aria-hidden="true">&#9662;</span></a>
-      <ul class="p2f-submenu">
-        <li><a href="op-de-vlucht.html">Op de vlucht</a></li>
-        <li><a href="onderweg.html">Onderweg</a></li>
-        <li><a href="in-de-vrijheid.html">In de vrijheid</a></li>
-      </ul>
-    </li>
-    <li class="p2f-menu__item"><a class="p2f-menu__link" href="contact.html" data-p2f-match="contact.html">Contact</a></li>
-    <li class="p2f-menu__item p2f-menu__item--search">
-      <details class="p2f-search">
-        <summary class="p2f-menu__link" aria-label="Zoeken"><svg viewBox="0 0 512 512" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M505 442.7 405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg></summary>
-        <form class="p2f-search__form" action="zoeken.html" method="get" role="search">
-          <input class="p2f-search__input" type="search" name="q" placeholder="Zoeken..." aria-label="Zoeken">
-          <button class="p2f-search__button" type="submit" aria-label="Zoeken"><svg viewBox="0 0 512 512" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M505 442.7 405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg></button>
-        </form>
-      </details>
-    </li>
-    <li class="p2f-menu__item p2f-menu__item--cta"><a class="p2f-cta" href="mozaiek.html">Verhalenbundel Mozaïek</a></li>
-  </ul>
-</nav>
-<script>
-/* On the path to freedom: small enhancements on top of Pebble's static pages.
-   Everything still works without JavaScript; this only adds the finishing touches. */
-(function () {
-  var MONTHS = ['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
-  var SHORT = ['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'];
-  var css = document.querySelector('link[href$="global.css"]');
-  var root = css ? css.getAttribute('href').replace(/global\.css$/, '') : '';
-  var here = location.pathname.split('/').pop() || 'index.html';
-  var inBlog = /\/blog\//.test(location.pathname);
-  var key = inBlog ? 'blog/' : here;
-  function parts(iso) { var p = iso.split('-'); return { y: +p[0], m: +p[1] - 1, d: +p[2] }; }
-
-  function init() {
-    var nav = document.querySelector('.p2f-nav');
-    if (nav) {
-      // Pebble publishes embed code as written: give links the "../" on blog pages
-      if (root) nav.querySelectorAll('a[href]').forEach(function (a) {
-        var h = a.getAttribute('href'); if (!/^(https?:|mailto:|#|\/)/.test(h)) a.setAttribute('href', root + h);
-      });
-      var form = nav.querySelector('form'); if (form && root) form.setAttribute('action', root + 'zoeken.html');
-      nav.querySelectorAll('[data-p2f-match]').forEach(function (a) {
-        if (a.getAttribute('data-p2f-match').split(' ').indexOf(key) > -1) { a.setAttribute('aria-current', 'page'); a.parentNode.classList.add('is-active'); }
-      });
-      var details = nav.querySelector('.p2f-search');
-      if (details) details.addEventListener('toggle', function () { if (details.open) details.querySelector('input').focus(); });
-      document.addEventListener('click', function (e) { if (details && details.open && !details.contains(e.target)) details.open = false; });
-    }
-    document.body.classList.add('p2f-page-' + (inBlog ? 'post' : here.replace('.html', '')));
-
-    // Dutch dates
-    document.querySelectorAll('time.blog-card__date').forEach(function (t) {
-      var d = parts(t.getAttribute('datetime')); t.textContent = d.d + ' ' + SHORT[d.m] + ' ' + d.y;
-    });
-    var ph = document.querySelector('.post-header__date time');
-    if (ph) { var d = parts(ph.getAttribute('datetime')); ph.textContent = 'Gepubliceerd op ' + d.d + ' ' + MONTHS[d.m] + ' ' + d.y; }
-
-    var feed = document.querySelector('.blog-feed');
-    if (!feed) return;
-    var cards = Array.prototype.slice.call(feed.querySelectorAll('.blog-card'));
-    if (here === 'zoeken.html') return; // the search script filters the feed
-    if (here === 'mijn-verhalen.html') paginate(feed, cards, 20, true);
-    else if (here === 'index.html') paginate(feed, cards, 6, false);
-  }
-
-  // Pages of N stories (+ month headings), like the old website.
-  function paginate(feed, cards, per, months) {
-    var total = Math.ceil(cards.length / per);
-    var pager = document.createElement('nav');
-    pager.className = 'p2f-pager'; pager.setAttribute('aria-label', 'Blog pagina\'s');
-    feed.parentNode.appendChild(pager);
-    function show(page, scroll) {
-      feed.querySelectorAll('.p2f-month').forEach(function (m) { m.remove(); });
-      var last = '';
-      cards.forEach(function (c, i) {
-        var on = i >= (page - 1) * per && i < page * per;
-        c.hidden = !on;
-        if (on && months) {
-          var d = parts(c.querySelector('time').getAttribute('datetime'));
-          var label = MONTHS[d.m].charAt(0).toUpperCase() + MONTHS[d.m].slice(1) + ' ' + d.y;
-          if (label !== last) { var h = document.createElement('div'); h.className = 'p2f-month'; h.textContent = label; feed.insertBefore(h, c); last = label; }
-        }
-      });
-      var html = '';
-      for (var p = 1; p <= total; p++) html += '<a href="#" data-page="' + p + '"' + (p === page ? ' aria-current="page"' : '') + '>' + p + '</a>';
-      if (page < total) html += '<a href="#" class="p2f-pager__next" data-page="' + (page + 1) + '" aria-label="Volgende pagina">&rsaquo;</a>';
-      if (page > 1) html = '<a href="#" class="p2f-pager__prev" data-page="' + (page - 1) + '" aria-label="Vorige pagina">&lsaquo;</a>' + html;
-      pager.innerHTML = total > 1 ? html : '';
-      if (scroll) feed.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      history.replaceState(null, '', page > 1 ? '#pagina-' + page : location.pathname + location.search);
-    }
-    pager.addEventListener('click', function (e) {
-      var a = e.target.closest('a[data-page]'); if (!a) return;
-      e.preventDefault(); show(+a.getAttribute('data-page'), true);
-    });
-    var m = location.hash.match(/pagina-(\d+)/);
-    show(m ? Math.min(total, +m[1]) : 1, false);
-  }
-
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
-})();
-</script>
-
+          <nav class="block block-menu block-menu--left" aria-label="Menu">
+            <input class="site-menu__toggle" type="checkbox" id="site-menu-1" aria-label="Menu"><label class="site-menu__burger" for="site-menu-1" aria-hidden="true"><span></span><span></span><span></span></label><ul class="site-menu"><li class="site-menu__item site-menu__item--active"><a href="index.html" aria-current="page">Home</a></li><li class="site-menu__item site-menu__item--has-sub"><a href="mijn-verhalen.html">Mijn verhalen</a><ul class="site-menu__sub"><li class="site-menu__item"><a href="op-de-vlucht.html">Op de vlucht</a></li><li class="site-menu__item"><a href="onderweg.html">Onderweg</a></li><li class="site-menu__item"><a href="in-de-vrijheid.html">In de vrijheid</a></li></ul></li><li class="site-menu__item"><a href="contact.html">Contact</a></li><li class="site-menu__item site-menu__item--button"><a class="site-menu__button" href="mozaiek.html">Verhalenbundel Mozaïek</a></li></ul>
+          </nav>
+          <div class="block block-search block-search--icon">
+            <details class="site-search"><summary class="site-search__toggle" aria-label="Zoeken"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></summary><form class="site-search__form" action="zoeken.html" method="get" role="search"><input type="search" name="q" placeholder="Zoeken..." aria-label="Zoeken" required><button type="submit"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Zoeken</span></button></form></details>
           </div>
         </div>
       </div>
@@ -134,54 +36,31 @@
   </header>
 
   <main class="site-main" id="main">
-    <section class="page-section page-section--filled">
+    <section class="page-section page-section--filled page-section--pad-none page-section--tall page-section--v-top p2f-banner p2f-banner--home" style="--section-min-height:372px">
       <div class="page-section__bg"><img src="assets/images/weg-bis.jpg" alt=""></div>
+      <div class="page-section__overlay" style="background:#000000;opacity:0.30"></div>
       <div class="section-columns">
         <div class="section-column"></div>
       </div>
     </section>
-    <section class="page-section">
+    <section class="page-section p2f-stories">
       <div class="section-columns">
         <div class="section-column">
           <section class="block block-blog-feed">
-            <div class="blog-feed">
-              <a class="blog-card" href="blog/als-ik-het-niet-meer-weet.html"><div class="blog-card__media"><img src="assets/images/8790886.jpg" alt="" loading="lazy"></div><div class="blog-card__body"><time class="blog-card__date" datetime="2026-10-16">16 October 2026</time><h3 class="blog-card__title">Als ik het niet meer weet</h3><p class="blog-card__excerpt">Ik zit mee aan het tafeltje in de cafetaria van het ziekenhuis.</p></div></a>
-              <a class="blog-card" href="blog/zij-zij-twee-zij-drie.html"><div class="blog-card__media"><img src="assets/images/prediker-4-12-dt-1648058634.jpg" alt="" loading="lazy"></div><div class="blog-card__body"><time class="blog-card__date" datetime="2026-07-14">14 July 2026</time><h3 class="blog-card__title">Zij, zij twee, zij Drie</h3><p class="blog-card__excerpt">Zij was zijn grote liefde</p></div></a>
-              <a class="blog-card" href="blog/la-bal-l-ade-des-gens-heureux.html"><div class="blog-card__media"><img src="assets/images/la-ballade-des-gens-heureux.jpg" alt="" loading="lazy"></div><div class="blog-card__body"><time class="blog-card__date" datetime="2026-05-31">31 May 2026</time><h3 class="blog-card__title">La Bal(l)ade des Gens Heureux</h3><p class="blog-card__excerpt">Je viens te chanter la balladeLa ballade des gens heureux</p></div></a>
-              <a class="blog-card" href="blog/de-goede-herder.html"><div class="blog-card__media"><img src="assets/images/6505906.jpg" alt="" loading="lazy"></div><div class="blog-card__body"><time class="blog-card__date" datetime="2025-12-06">6 December 2025</time><h3 class="blog-card__title">De goede herder</h3><p class="blog-card__excerpt">Nu ben je dan toch</p></div></a>
-              <a class="blog-card" href="blog/dag-tegen-mensenhandel.html"><div class="blog-card__media"><img src="assets/images/6551473.jpg" alt="" loading="lazy"></div><div class="blog-card__body"><time class="blog-card__date" datetime="2025-10-18">18 October 2025</time><h3 class="blog-card__title">Dag tegen mensenhandel</h3><p class="blog-card__excerpt">Do you know about human trafficking?</p></div></a>
-              <a class="blog-card" href="blog/de-libel.html"><div class="blog-card__media"><img src="assets/images/p1010200-edited.jpg" alt="" loading="lazy"></div><div class="blog-card__body"><time class="blog-card__date" datetime="2025-10-04">4 October 2025</time><h3 class="blog-card__title">De libel</h3><p class="blog-card__excerpt">Ooit was ik in een heel mooie tuin. Het was er zo mooi dat ik het bijna niet kan beschrijven. Ik bleef rondkijken zonder dat het me begon te vervelen. Ik keek en keek maar om me heen en zag elke keer weer iets anders wat ik mooi vond.</p></div></a>
-              <a class="blog-card" href="blog/de-route-van-rust-de-vennbahn.html"><div class="blog-card__media"><img src="assets/images/pxl-20250603-115248559-raw-01-mp-cover.jpg" alt="" loading="lazy"></div><div class="blog-card__body"><time class="blog-card__date" datetime="2025-06-10">10 June 2025</time><h3 class="blog-card__title">De route van rust (de Vennbahn)</h3><p class="blog-card__excerpt">‘Kom aan’ fluister ik mezelf toe. De eerste helling van een hele week. Ik trap en voel na drie trappen al mijn hart in mijn keel kloppen en mijn lijf is van top tot teen in beweging om mijzelf met fiets en bagage omhoog te duwen. De top lijkt ver weg als je bij elke trap weerstand voelt. ‘Kom aan’, hoor ik mijn fietsmaatje roepen. ‘Je kunt het’. Het lukt, enkele minuten later fietsen we minder ste</p></div></a>
-              <a class="blog-card" href="blog/gebed-voor-mijn-kleinkindje.html"><div class="blog-card__media"><img src="assets/images/lucie-handje2.jpg" alt="" loading="lazy"></div><div class="blog-card__body"><time class="blog-card__date" datetime="2025-06-07">7 June 2025</time><h3 class="blog-card__title">Gebed voor mijn kleinkindje</h3><p class="blog-card__excerpt">Lieve Lucie, toen ik net wist dat jij zou komen, schreef ik dit op 17 juni 2024</p></div></a>
-              <a class="blog-card" href="blog/lifestorytelling-het-verhaal-doet-er-wel-toe.html"><div class="blog-card__media"><img src="assets/images/8681048.jpg" alt="" loading="lazy"></div><div class="blog-card__body"><time class="blog-card__date" datetime="2025-04-28">28 April 2025</time><h3 class="blog-card__title">Lifestorytelling: Het verhaal doet er wel toe</h3><p class="blog-card__excerpt">'Soms weet ik niet meer wanneer en hoe het gebeurd is'. 'Ik moet overal mijn verhaal vertellen, alsof het niets is'. 'Het doet pijn om elke keer weer de details op te diepen.' 'Het maakt niet uit wat ik vertel, ik word niet gehoord'.</p></div></a>
-              <a class="blog-card" href="blog/mozaiek.html"><div class="blog-card__media"><img src="assets/images/image.png" alt="" loading="lazy"></div><div class="blog-card__body"><time class="blog-card__date" datetime="2025-03-22">22 March 2025</time><h3 class="blog-card__title">Mozaïek</h3><p class="blog-card__excerpt">Het is vijf jaar geleden dat mijn verhalenbundel 'Mozaïek, over-leven in en na prostitutie, uitbuiting en mensenhandel' van de drukpersen rolde. Ondertussen heeft het boek al een verkoop gekend en kwam het in 2023 zelfs in handen van koningin Mathilde die me er een mooie brief over stuurde. Onlangs kwam het in een tv-programma voorbij waar een van de deelnemers van het programma 'Taboe' het zat te</p></div></a>
-              <a class="blog-card" href="blog/holding-hands.html"><div class="blog-card__media"><img src="assets/images/holding-hands.jpg" alt="" loading="lazy"></div><div class="blog-card__body"><time class="blog-card__date" datetime="2025-03-12">12 March 2025</time><h3 class="blog-card__title">Holding Hands</h3><p class="blog-card__excerpt">De plaats van afspraak is het Stadsmagazijn in Antwerpen. Aan de overkant houdt de cafébaas zijn kroeg Mallebabbe open. De naam verwijst naar de dame van plezier uit de tekst van Boudewijn De Groot en Rob de Nijs. In de straten erachter ligt het Schipperskwartier dat al eeuwen doorgaat met zijn activiteiten. De prostitutie wordt hier als normaal beschouwd en het verdienmodel erachter komt meer dan</p></div></a>
-              <a class="blog-card" href="blog/weerspiegeling.html"><div class="blog-card__media"><img src="assets/images/xghbfdtd9sk.jpg" alt="" loading="lazy"></div><div class="blog-card__body"><time class="blog-card__date" datetime="2025-02-20">20 February 2025</time><h3 class="blog-card__title">Weerspiegeling</h3><p class="blog-card__excerpt">'Ik weet wat ik aan je heb!' zei ze tegen me. Ik staarde naar het water bij het MAS*, waar we samen zaten te praten. Het water was rimpelloos glad en ik zag de museumtoren weerspiegeld in het wateroppervlak. Alsof het een foto was zo helder kon ik de contouren van de toren zien.</p></div></a>
-              <a class="blog-card" href="blog/dochter-van-de-koning.html"><div class="blog-card__media"><img src="assets/images/qczh4iipnx0.jpg" alt="" loading="lazy"></div><div class="blog-card__body"><time class="blog-card__date" datetime="2025-01-26">26 January 2025</time><h3 class="blog-card__title">Dochter van de Koning</h3><p class="blog-card__excerpt">Er waren eens een koning en een koningin. Ze waren heel gelukkig met hun mooie paleis, hun goede onderdanen. Het meest gelukkig waren ze met hun prachtige dochter. Hun dochter was hun prinses. Ze was ook de kroonprinses. Dat betekende dat ze later de koningin van het land zou worden.</p></div></a>
-              <a class="blog-card" href="blog/bomma-berchem.html"><div class="blog-card__media"><img src="assets/images/yer0n7ztee.jpg" alt="" loading="lazy"></div><div class="blog-card__body"><time class="blog-card__date" datetime="2025-01-21">21 January 2025</time><h3 class="blog-card__title">Bomma Berchem</h3><p class="blog-card__excerpt">Hoe wil je genoemd worden als je straks een kleinkind hebt? Heel vaak krijg ik deze vraag sinds mensen weten dat er in het gezin van mijn dochter binnenkort een kindje wordt geboren. Hun kindje. Voor mij en nog enkele grootouders in spé het eerste kleinkind. Wat zal het verwend worden.</p></div></a>
-              <a class="blog-card" href="blog/geen-hoop.html"><div class="blog-card__media"><img src="assets/images/c1sr11fs5zc.jpg" alt="" loading="lazy"></div><div class="blog-card__body"><time class="blog-card__date" datetime="2025-01-14">14 January 2025</time><h3 class="blog-card__title">(Geen) Hoop!</h3><p class="blog-card__excerpt">Gedachten tuimelen over elkaar als ik het advies hoor dat me gegeven wordt. Geen hoop geven aan iemand die ik als hulpverlener begeleid, voelt voor mij hetzelfde als geen boterham geven aan je kind dat honger heeft.</p></div></a>
-              <a class="blog-card" href="blog/het-verhaal-van-zara.html"><div class="blog-card__media"><img src="assets/images/zara1.jpg" alt="" loading="lazy"></div><div class="blog-card__body"><time class="blog-card__date" datetime="2025-01-09">9 January 2025</time><h3 class="blog-card__title">Het verhaal van Zara</h3><p class="blog-card__excerpt">&quot;10 jaar CAW Antwerpen, dat is 10 jaar mensen sterker maken.We zetten ons elke dag in voor een samenleving waarin elke mens hoofd en hart boven water kan houden.</p></div></a>
-              <a class="blog-card" href="blog/eindejaarsboodschap-pen.html"><div class="blog-card__media"><img src="assets/images/image-high-i5x5mk.png" alt="" loading="lazy"></div><div class="blog-card__body"><time class="blog-card__date" datetime="2025-01-03">3 January 2025</time><h3 class="blog-card__title">Eindejaarsboodschap(pen)</h3><p class="blog-card__excerpt">'Madame!' Ik ben nogal gehaast, als ik de straat oversteek om snel nog even brood te gaan halen en ik midden op de weg word tegen gehouden door een vrouw. Ik schat haar ouder in dan ze later blijkt te zijn. Misschien heeft het verhaal van haar leven er veel mee te maken. Ze duwt een bordje onder mijn neus waarop staat dat ze geen eten heeft, haar dochter ziek is en haar man gesneuveld is in een oo</p></div></a>
-              <a class="blog-card" href="blog/buizerd.html"><div class="blog-card__media"><img src="assets/images/buizerd.jpg" alt="" loading="lazy"></div><div class="blog-card__body"><time class="blog-card__date" datetime="2024-12-21">21 December 2024</time><h3 class="blog-card__title">Buizerd</h3><p class="blog-card__excerpt">Opeens ben je daar. Als uit het niets verschijn je aan de hemel waar je je helemaal thuis lijkt te voelen. Vanaf het moment dat ik je zie, volg ik je met mijn ogen. Heel af en toe gebruik je je vleugels om wat kracht bij te geven, maar voor de rest laat je je meedrijven op de golven van de thermiek.</p></div></a>
-              <a class="blog-card" href="blog/die-kerstnacht-in-millegem.html"><div class="blog-card__media"><img src="assets/images/scherm-afbeelding-2024-12-15-om-16-22-14.jpg" alt="" loading="lazy"></div><div class="blog-card__body"><time class="blog-card__date" datetime="2024-12-21">21 December 2024</time><h3 class="blog-card__title">Die kerstnacht in Millegem</h3><p class="blog-card__excerpt">Het oude mooie kerkje zat vol die kerstnacht. Er was geen stoel meer vrij. Honderden kaarsjes brandden, het orgel werd bespeeld en vanuit de kerststal keek de heilige familie toe hoe mensen kwamen om te horen, te zien, te proeven...</p></div></a>
-              <a class="blog-card" href="blog/maria.html"><div class="blog-card__media"><img src="assets/images/image-high-lf8zzr.png" alt="" loading="lazy"></div><div class="blog-card__body"><time class="blog-card__date" datetime="2024-12-21">21 December 2024</time><h3 class="blog-card__title">Maria</h3><p class="blog-card__excerpt">Parmantig zet hij zijn eerste stapjes. 'Goed zo!' wordt er enthousiast geroepen door verschillende mensen in ons inloophuis die ademloos toekijken hoe hij zijn ene voetje voor het andere zet. Wankele eerste stapjes. Het gezichtje straalt als hij de blije ogen van zijn mama ziet. Elke dag zet hij zijn stapjes steviger en wordt de lach stralender.</p></div></a>
-              <a class="blog-card" href="blog/weer-licht.html"><div class="blog-card__media"><img src="assets/images/8bozovl6z3m.jpg" alt="" loading="lazy"></div><div class="blog-card__body"><time class="blog-card__date" datetime="2024-12-21">21 December 2024</time><h3 class="blog-card__title">Weer licht</h3><p class="blog-card__excerpt">Het is een koude avond begin december. Het is al donker als ik in de vroege vooravond door de stad fiets. De winkelstraat waar ik door kom is verlicht met kerstlichtjes en met een beetje verbeelding waan ik me in een kerstfilm in de donkere dagen voor kerst.</p></div></a>
-              <a class="blog-card" href="blog/ik-heb-niemand-nodig.html"><div class="blog-card__media"><img src="assets/images/md7ccwyvq9u.jpg" alt="" loading="lazy"></div><div class="blog-card__body"><time class="blog-card__date" datetime="2024-11-29">29 November 2024</time><h3 class="blog-card__title">Ik heb niemand nodig</h3><p class="blog-card__excerpt">Ik loop al twee jaar met haar mee. De extra mijl. Een mijl die lange tijd heel moeizaam ging. Hoewel de omstandigheden en haar hele houding aantoonden dat ze mensen nodig had, liefde, steun, een arm om haar heen, toch stond ze daar heel afwijzend tegenover.</p></div></a>
-              <a class="blog-card" href="blog/spiegel.html"><div class="blog-card__media"><img src="assets/images/qx2dzmxbr7g.jpg" alt="" loading="lazy"></div><div class="blog-card__body"><time class="blog-card__date" datetime="2024-11-19">19 November 2024</time><h3 class="blog-card__title">Spiegel</h3><p class="blog-card__excerpt">Ze was begin twintig toen ik haar voor het eerst zag. Een grote tiener met een peutertje. Ze woonde in ons centrum en was duidelijk aanwezig. Als er iets in haar hoofd opkwam, wilde ze daar meteen een antwoord op, hulp bij of in ieder geval gehoord worden. Als ze haar vraag wilde versterken, gebruikte ze de woorden 'It is an emergency' om te bereiken dat we haar gehoord hadden.</p></div></a>
-              <a class="blog-card" href="blog/de-prijs.html"><div class="blog-card__media"><img src="assets/images/pasted-image-thu-feb-06-2025-14-58-49-gmt-0100-midden-europe.jpg" alt="" loading="lazy"></div><div class="blog-card__body"><time class="blog-card__date" datetime="2024-04-05">5 April 2024</time><h3 class="blog-card__title">De prijs</h3><p class="blog-card__excerpt">‘Human trafficking, weet je niet wat dat is?’ Geïnteresseerd luister ik naar een gesprek dat enkele jongeren achter mij in de bus met elkaar voeren. Een tienermeisje van een jaar of zestien schudt ontkennend haar hoofd en één van de jongens legt het uit. ‘Stel dat ik jou verkoop aan mannen die mij betalen om seks met jou te hebben! Dat is mensenhandel’</p></div></a>
-              <a class="blog-card" href="blog/edelhert.html"><div class="blog-card__media"><img src="assets/images/edelhert.jpg" alt="" loading="lazy"></div><div class="blog-card__body"><time class="blog-card__date" datetime="2023-08-23">23 August 2023</time><h3 class="blog-card__title">Edelhert</h3><p class="blog-card__excerpt">Vanuit het niets sta je daar, plotseling, verrassend, onverwacht, subtiel.Ik hou mijn adem in. Ik aanschouw. Ik zie een schouwspel van schoonheid, stilte, muziek. Ik zie een verhaal dat zich afspeelt. Het speelt zich af in je hoofd en je laat mij er stukjes van zien. Het schouwspel is een puzzel die door mij als toeschouwer in elkaar gelegd mag worden.</p></div></a>
-              <a class="blog-card" href="blog/in-antwerpen.html"><div class="blog-card__media"><img src="assets/images/whatsapp-image-2025-10-29-at-09-48-04.jpg" alt="" loading="lazy"></div><div class="blog-card__body"><time class="blog-card__date" datetime="2022-12-12">12 December 2022</time><h3 class="blog-card__title">In Antwerpen</h3><p class="blog-card__excerpt">In december 2020 verscheen deze column van Hilbrand Rozema over mijn werk als verhalenverteller en sociale professional bij Cherut in Antwerpen in het Nederlands Dagblad.</p></div></a>
-              <a class="blog-card" href="blog/advent-cherut.html"><div class="blog-card__media"><img src="assets/images/adventcherut.jpg" alt="" loading="lazy"></div><div class="blog-card__body"><time class="blog-card__date" datetime="2022-12-01">1 December 2022</time><h3 class="blog-card__title">Advent Cherut</h3><p class="blog-card__excerpt">Voor de adventskalender 2022 van Rebecca Cauwels schreef ik vier korte verhaaltjes over thema's hoop, liefde, vrede en blijdschap vanuit de verhalen van Cherut.</p></div></a>
-              <a class="blog-card" href="blog/gebroken-veerkracht.html"><div class="blog-card__media"><img src="assets/images/ht-2.jpg" alt="" loading="lazy"></div><div class="blog-card__body"><time class="blog-card__date" datetime="2022-04-02">2 April 2022</time><h3 class="blog-card__title">Gebroken veerkracht</h3><p class="blog-card__excerpt">Ik wandel al zo'n vijf jaar mee op haar pad. Een hobbelig parcours dat geen doel lijkt te hebben. Alles wat ze doet wordt bij haar handen afgebroken. Alles wat ze heeft, lijkt ze te verliezen. Haar kinderen zijn bij de respectievelijke vaders en hun familie geplaatst. Veel netwerk heeft ze niet. De mensen die ze haar vrienden noemt, hebben zelf problemen. Ze verdooft soms haar pijn met cocaïne en </p></div></a>
-              <a class="blog-card" href="blog/je-was-nog-maar-vijf.html"><div class="blog-card__media"><img src="assets/images/je-was-nog-maar-vijf.jpg" alt="" loading="lazy"></div><div class="blog-card__body"><time class="blog-card__date" datetime="2022-02-08">8 February 2022</time><h3 class="blog-card__title">Je was nog maar vijf</h3><p class="blog-card__excerpt">©Lishe Groeneveld</p></div></a>
-              <a class="blog-card" href="blog/liefde-en-trouw.html"><div class="blog-card__media"><img src="assets/images/image-high-z66a7h.png" alt="" loading="lazy"></div><div class="blog-card__body"><time class="blog-card__date" datetime="2020-12-19">19 December 2020</time><h3 class="blog-card__title">Liefde en trouw</h3><p class="blog-card__excerpt">Soms gaan de dagen betekenisloos voorbij. Maar er zijn van die dagen die je je leven lang bij je draagt.</p></div></a>
-              <a class="blog-card" href="blog/zij-en-ik-1.html"><div class="blog-card__media"><img src="assets/images/cezypkdceqc.jpg" alt="" loading="lazy"></div><div class="blog-card__body"><time class="blog-card__date" datetime="2018-09-15">15 September 2018</time><h3 class="blog-card__title">Zij en ik (1)</h3><p class="blog-card__excerpt">Ik kijk naar haar. Haar witte haar valt plat over haar voorhoofd. Haar handen vol rimpels. Ze ligt, maar ze ligt niet comfortabel. Ze vindt haar draai niet. Ze zucht, maar klaagt niet. Ik heb haar nooit horen klagen. Ze stond recht bij weer en wind. Haar donkere haar en gebruinde huid en haar lieve zachte blik staan in mijn herinnering gegrift. Mijn oma, de stille maar krachtige vrouw die niet zom</p></div></a>
+            <div class="blog-feed blog-feed--list" style="--feed-ratio:3/2">
+              <a class="blog-card" href="blog/als-ik-het-niet-meer-weet.html"><div class="blog-card__media"><img src="assets/images/8790886.jpg" alt="" loading="lazy"></div><div class="blog-card__body"><time class="blog-card__date" datetime="2026-10-16T16:05">16 oktober 2026</time><h3 class="blog-card__title">Als ik het niet meer weet</h3><p class="blog-card__excerpt">Ik zit mee aan het tafeltje in de cafetaria van het ziekenhuis.</p><span class="blog-card__more">Lees meer</span></div></a>
+              <a class="blog-card" href="blog/zij-zij-twee-zij-drie.html"><div class="blog-card__media"><img src="assets/images/prediker-4-12-dt-1648058634.jpg" alt="" loading="lazy"></div><div class="blog-card__body"><time class="blog-card__date" datetime="2026-07-14T20:44">14 juli 2026</time><h3 class="blog-card__title">Zij, zij twee, zij Drie</h3><p class="blog-card__excerpt">Zij was zijn grote liefde</p><span class="blog-card__more">Lees meer</span></div></a>
+              <a class="blog-card" href="blog/la-bal-l-ade-des-gens-heureux.html"><div class="blog-card__media"><img src="assets/images/la-ballade-des-gens-heureux.jpg" alt="" loading="lazy"></div><div class="blog-card__body"><time class="blog-card__date" datetime="2026-05-31T15:15">31 mei 2026</time><h3 class="blog-card__title">La Bal(l)ade des Gens Heureux</h3><p class="blog-card__excerpt">Je viens te chanter la balladeLa ballade des gens heureux</p><span class="blog-card__more">Lees meer</span></div></a>
+              <a class="blog-card" href="blog/de-goede-herder.html"><div class="blog-card__media"><img src="assets/images/6505906.jpg" alt="" loading="lazy"></div><div class="blog-card__body"><time class="blog-card__date" datetime="2025-12-06T10:32">6 december 2025</time><h3 class="blog-card__title">De goede herder</h3><p class="blog-card__excerpt">Nu ben je dan toch</p><span class="blog-card__more">Lees meer</span></div></a>
+              <a class="blog-card" href="blog/dag-tegen-mensenhandel.html"><div class="blog-card__media"><img src="assets/images/6551473.jpg" alt="" loading="lazy"></div><div class="blog-card__body"><time class="blog-card__date" datetime="2025-10-18T10:48">18 oktober 2025</time><h3 class="blog-card__title">Dag tegen mensenhandel</h3><p class="blog-card__excerpt">Do you know about human trafficking?</p><span class="blog-card__more">Lees meer</span></div></a>
+              <a class="blog-card" href="blog/de-libel.html"><div class="blog-card__media"><img src="assets/images/p1010200-edited.jpg" alt="" loading="lazy"></div><div class="blog-card__body"><time class="blog-card__date" datetime="2025-10-04T12:20">4 oktober 2025</time><h3 class="blog-card__title">De libel</h3><p class="blog-card__excerpt">Ooit was ik in een heel mooie tuin. Het was er zo mooi dat ik het bijna niet kan beschrijven. Ik bleef rondkijken zonder dat het me begon te vervelen. Ik keek en keek maar om me heen en zag elke keer weer iets anders wat ik mooi vond.</p><span class="blog-card__more">Lees meer</span></div></a>
             </div>
+            <nav class="pagination" aria-label="Pagina’s"><ol class="pagination__pages"><li><span class="pagination__current" aria-current="page">1</span></li><li><a class="pagination__page" href="index-page-2.html">2</a></li><li><a class="pagination__page" href="index-page-3.html">3</a></li><li><a class="pagination__page" href="index-page-4.html">4</a></li><li><a class="pagination__page" href="index-page-5.html">5</a></li><li><a class="pagination__page" href="index-page-6.html">6</a></li></ol><a class="pagination__next" href="index-page-2.html" rel="next">Volgende</a></nav>
           </section>
         </div>
       </div>
     </section>
-    <section class="page-section page-section--filled page-section--light" style="--section-bg:#e26f6f">
+    <section class="page-section page-section--filled page-section--light p2f-about" id="over-mij" style="--section-bg:#e26f6f">
       <div class="section-columns" style="--columns:46fr 54fr">
         <div class="section-column">
           <figure class="block block-image" style="--block-radius:0px">
@@ -201,24 +80,8 @@
     <section class="page-section page-section--filled" style="--section-bg:#cacaca">
       <div class="section-columns section-columns--bottom" style="--columns:50fr 50fr">
         <div class="section-column">
-          <div class="block block-embed">
-            <a class="p2f-top" href="#main" aria-label="Naar boven"><span>TOP</span></a>
-<div class="p2f-share">
-  <a class="p2f-share__btn p2f-share__btn--facebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.thepath2freedom.org%2F" target="_blank" rel="nofollow noopener noreferrer" aria-label="Delen op Facebook"><svg viewBox="0 0 320 512" width="10" height="18" aria-hidden="true"><path fill="currentColor" d="M279.1 288l14.2-92.7h-88.9v-60.1c0-25.4 12.4-50.1 52.2-50.1h40.4V6.3S260.4 0 225.4 0c-73.2 0-121.1 44.4-121.1 124.7v70.6H22.9V288h81.4v224h100.2V288z"/></svg></a>
-  <a class="p2f-share__btn p2f-share__btn--linkedin" href="https://www.linkedin.com/shareArticle?mini=true&amp;url=https%3A%2F%2Fwww.thepath2freedom.org%2F" target="_blank" rel="nofollow noopener noreferrer" aria-label="Delen op LinkedIn"><svg viewBox="0 0 448 512" width="15" height="17" aria-hidden="true"><path fill="currentColor" d="M100.3 448H7.4V148.9h92.9zM53.8 108.1C24.1 108.1 0 83.5 0 53.8a53.8 53.8 0 0 1 107.6 0c0 29.7-24.1 54.3-53.8 54.3zM447.9 448h-92.7V302.4c0-34.7-.7-79.2-48.3-79.2-48.3 0-55.7 37.7-55.7 76.7V448h-92.8V148.9h89.1v40.8h1.3c12.4-23.5 47.6-39.6 97.7-39.6 94 0 111.3 61.9 111.3 142.3V448z"/></svg></a>
-</div>
-<script>
-/* Share the page the visitor is on (the links above share the homepage without JavaScript). */
-(function () {
-  var u = encodeURIComponent(location.href);
-  var fb = document.querySelector('.p2f-share__btn--facebook'), li = document.querySelector('.p2f-share__btn--linkedin');
-  if (fb) fb.href = 'https://www.facebook.com/sharer/sharer.php?u=' + u;
-  if (li) li.href = 'https://www.linkedin.com/shareArticle?mini=true&url=' + u;
-  var top = document.querySelector('.p2f-top');
-  if (top) top.addEventListener('click', function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
-})();
-</script>
-
+          <div class="block block-social block-social--left block-social--share">
+            <ul class="social-links"><li><a class="social-link social-link--facebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.thepath2freedom.org%2F" aria-label="Delen: Facebook" title="Facebook" rel="noopener" target="_blank"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a></li><li><a class="social-link social-link--linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.thepath2freedom.org%2F" aria-label="Delen: LinkedIn" title="LinkedIn" rel="noopener" target="_blank"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a></li></ul>
           </div>
           <section class="block block-text">
             <div class="block-text__content rich-text"><p>© 2026 On the path to freedom</p></div>
@@ -231,6 +94,7 @@
         </div>
       </div>
     </section>
+    <a class="back-to-top" href="#top">TOP</a>
   </footer>
 </body>
 </html>
