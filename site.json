@@ -1,6 +1,6 @@
 {
   "generator": "Pebble",
-  "version": 6,
+  "version": 7,
   "settings": {
     "siteName": "On the path to freedom",
     "siteUrl": "https://www.thepath2freedom.org/",
@@ -79,6 +79,9 @@
       "position": "below",
       "size": "medium"
     },
+    "header": {
+      "sticky": "menu"
+    },
     "blog": {
       "excerptMode": "first-paragraph",
       "excerptLength": 160,
@@ -88,7 +91,12 @@
       "showCover": false,
       "breadcrumb": true,
       "prevNext": true,
-      "prevNextScope": "category"
+      "prevNextScope": "category",
+      "prevNextPosition": "before-comments",
+      "prevNextStyle": "titles",
+      "commentDateFormat": "numeric",
+      "commentShowTime": false,
+      "commentCount": false
     },
     "categories": [
       {
@@ -118,7 +126,145 @@
       "theme": "light"
     },
     "backToTop": true,
-    "customCss": "/* ==========================================================================\r\n   On the path to freedom — theme (look of the original JouwWeb website)\r\n   Body: Raleway · headings: Lobster (both from Site Settings → fonts)\r\n   Accent #e26f6f · links #c42727 · text #737373 · content 960px\r\n   Every page/section/block hook below is a Pebble class (site.json v6):\r\n   p2f section classes, page and post body classes, built-in block markup.\r\n   ========================================================================== */\r\n:root {\r\n  --page-bg: #ffffff;\r\n  --text-color: #737373;\r\n  --muted-color: #737373;\r\n  --soft-color: #f2f2f2;\r\n  --line-color: rgba(115, 115, 115, .15);\r\n  --heading-font: var(--text-title-font);\r\n  --link-color: #c42727;\r\n  --title-color: #666666;\r\n  --dark-red: #6f1616;\r\n  --link-arrow: \" »\";\r\n  --breadcrumb-separator: \"»\";\r\n}\r\nhtml { scroll-behavior: smooth; }\r\nbody { font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased; }\r\n.site-main { padding-bottom: 0; }\r\n.rich-text p { margin: 0 0 15px; }\r\n.rich-text a, .rich-text a:visited { color: var(--link-color); text-underline-offset: 2px; }\r\n.rich-text h1, .rich-text h2, .rich-text h3 { color: var(--title-color); margin: 0 0 6px; }\r\n.rich-text strong { font-weight: 700; }\r\n.block-image__media, .block-card, .blog-card { border-radius: 0; }\r\n.block-image__media { background: none; }\r\n\r\n/* ---------- Header: name, then the menu row ---------- */\r\n.site-header { position: relative; z-index: 40; border-bottom: 0; background: #fff; }\r\n.site-header .page-section { padding: 0; }\r\n.site-header .section-columns { border-bottom: 1px solid var(--line-color); }\r\n.p2f-header .section-column { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0; padding: 0 0 15px 15px; }\r\n.site-header .block-site-title { flex: 0 0 calc(100% + 15px); margin-left: -15px; height: 113px; padding: 40px 0 0; align-items: flex-start; }\r\n.site-title { font-family: var(--heading-font); font-weight: 400; font-size: 52.5px; line-height: 44px; color: var(--title-color); }\r\n.site-title:hover { color: var(--title-color); }\r\n\r\n.site-menu { font-size: 16px; line-height: 1.6; }\r\n.site-menu a { padding: 5px 13px; border-radius: 0; color: var(--text-color); }\r\n.site-menu a:hover { background: none; color: var(--primary-color); }\r\n.site-menu > .site-menu__item--active > a,\r\n.site-menu > .site-menu__item > a[aria-current=\"page\"] { background: var(--primary-color); color: #fff; font-weight: 700; }\r\n.site-menu__item--has-sub > a::after { content: \"\\25BE\"; display: inline-block; font-size: 11px; margin-left: 12px; vertical-align: 2px; }\r\n.site-menu__sub { min-width: 100%; padding: 0; border: 0; border-radius: 0; box-shadow: none; background: rgba(0, 0, 0, .8); font-size: 14px; line-height: 1.6; }\r\n.site-menu__sub a, .site-menu__sub .site-menu__item--active > a:not([aria-current]) { padding: 5px 13px; border-radius: 0; color: #fff; font-weight: 400; background: none; }\r\n.site-menu__sub a:hover, .site-menu__sub a[aria-current=\"page\"] { background: var(--primary-color); color: #fff; }\r\n.site-menu a.site-menu__button { margin-left: 66px; border-radius: 7.5px; background: var(--primary-color); color: #fff; font-weight: 400; }\r\n.site-menu > .site-menu__item > a.site-menu__button[aria-current=\"page\"] { background: var(--primary-color); font-weight: 400; }\r\n.site-menu a.site-menu__button:hover { filter: none; background: #e68484; color: #fff; }\r\n\r\n/* search: a magnifier between \"Contact\" and the Mozaïek button */\r\n.p2f-header .site-search__toggle { width: auto; height: 34px; padding: 0 13px; border-radius: 0; color: var(--text-color); }\r\n.p2f-header .site-search__toggle:hover { background: none; color: var(--primary-color); }\r\n.p2f-header .site-search__toggle svg { width: 18px; height: 18px; stroke-width: 2.6; }\r\n.p2f-header .site-search[open] > .site-search__toggle { background: var(--primary-color); color: #fff; }\r\n.p2f-header .site-search[open] > .site-search__form { left: -2px; right: auto; top: calc(100% + 12px); z-index: 50; width: 340px; gap: 0; padding: 10px; border: 0; border-radius: 5px; box-shadow: 0 6px 24px rgba(0, 0, 0, .2); }\r\n.p2f-header .site-search__form::before { content: \"\"; position: absolute; top: -6px; left: 22px; border: 6px solid transparent; border-top: 0; border-bottom-color: #fff; }\r\n.p2f-header .site-search__form input { padding: 8px 12px; font-size: 15px; border: 1px solid var(--primary-color); border-right: 0; border-radius: 4px 0 0 4px; outline: none; }\r\n.p2f-header .site-search__form button { padding: 0 14px; border-radius: 0 4px 4px 0; }\r\n\r\n@media (min-width: 721px) {\r\n  /* one row: Home | Mijn verhalen | Contact | search |  Mozaïek button */\r\n  .p2f-header .block-menu, .p2f-header .site-menu { display: contents; }\r\n  .p2f-header .block-menu { margin-top: 15px; }\r\n  .p2f-header .section-column > *:not(.block-site-title) { margin-top: 15px; }\r\n  .p2f-header .site-menu > .site-menu__item { display: flex; align-items: center; margin-top: 15px; }\r\n  .p2f-header .site-menu > .site-menu__item + .site-menu__item:not(.site-menu__item--button)::before,\r\n  .p2f-header .block-search::before, .p2f-header .block-search::after { content: \"\"; width: 1px; height: 26px; margin-right: 1px; background: var(--line-color); }\r\n  .p2f-header .site-menu > .site-menu__item--active::before,\r\n  .p2f-header .site-menu > .site-menu__item--active + .site-menu__item::before { visibility: hidden; }\r\n  .p2f-header:has(.site-menu > .site-menu__item--active + .site-menu__item--button) .block-search::before { visibility: hidden; }\r\n  .p2f-header .block-search { display: flex; align-items: center; order: 1; }\r\n  .p2f-header .site-menu__item--button { order: 2; }\r\n  .p2f-header .site-search { display: flex; }\r\n}\r\n\r\n/* ---------- Banner (forest road) on Home and Contact ---------- */\r\n.p2f-banner { height: var(--section-min-height); }\r\n\r\n/* ---------- Home: the list of stories ---------- */\r\n.p2f-stories .blog-feed--list .blog-card { gap: 15px; padding: 0 0 15px; border: 0; color: var(--text-color); }\r\n.p2f-stories .blog-feed--list .blog-card__media { border-radius: 0; }\r\n.p2f-stories .blog-card__body { display: flex; flex-direction: column; }\r\n.p2f-stories .blog-card__title { order: -1; margin: 0; font-family: var(--heading-font); font-weight: 400; font-size: 30px; line-height: 1.3; color: #d94545; }\r\n.p2f-stories .blog-feed--list .blog-card:hover .blog-card__title { color: #d94545; text-decoration: underline; }\r\n.p2f-stories .blog-card__date { display: block; margin: 0; color: var(--text-color); font-size: 15px; font-weight: 400; text-transform: none; letter-spacing: 0; line-height: 1.6; }\r\n.p2f-stories .blog-card__excerpt { margin: 7px 0 15px; color: var(--text-color); font-size: 15px; line-height: 1.6; }\r\n.p2f-stories .blog-card__more { align-self: flex-start; margin: 0; color: var(--link-color); font-weight: 400; text-decoration: underline; text-underline-offset: 2px; }\r\n\r\n/* ---------- Tiles: Mijn verhalen (grouped by month) and the category pages ---------- */\r\n.blog-feed--tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }\r\n.blog-feed--tiles .blog-card { background: #000; box-shadow: none; }\r\n/* keep every tile square, also with portrait photos (Pebble lets a tall photo stretch the tile) */\r\n.blog-feed--tiles .blog-card { aspect-ratio: 1; overflow: hidden; }\r\n.blog-feed--tiles .blog-card__media { position: absolute; inset: 0; aspect-ratio: auto; }\r\n.blog-feed--tiles .blog-card__media img { width: 100%; height: 100%; object-fit: cover; }\r\n.blog-feed--tiles .blog-card:hover { transform: none; box-shadow: none; }\r\n.blog-feed--tiles .blog-card__body { display: flex; flex-direction: column; padding: 15px; background: linear-gradient(0deg, rgba(0, 0, 0, .5), rgba(0, 0, 0, .25) 30%, rgba(0, 0, 0, 0)); }\r\n.blog-feed--tiles .blog-card__date { color: #fff; font-size: 15px; font-weight: 400; text-transform: none; letter-spacing: 0; line-height: 1.6; }\r\n.blog-feed--tiles .blog-card__title { margin: 0; overflow-wrap: anywhere; font-family: var(--heading-font); font-weight: 400; font-size: 30px; line-height: 1.3; color: #fff; text-shadow: 0 1px 4px rgba(0, 0, 0, .3); }\r\n.blog-feed--tiles .blog-card:hover .blog-card__title { color: #fff; text-decoration: underline; }\r\n.blog-feed__group { margin: 0; padding: 4.5px 15px; background: var(--dark-red); color: #efafaf; font-family: var(--font-family); font-size: 15px; font-weight: 400; line-height: 1.6; }\r\n.blog-feed__group:not(:first-child) { margin-top: 0; }\r\n\r\n/* page numbers */\r\n.pagination { gap: 15px; margin: 15px 0 0; }\r\n.pagination__pages { gap: 15px; }\r\n.pagination a, .pagination__current { min-width: 28px; height: 34px; padding: 0 9px; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 7.5px; color: var(--link-color); font-size: 15px; text-decoration: underline; }\r\n.pagination a:hover { color: var(--link-color); }\r\n.pagination__current { border: 2px solid var(--link-color); background: none; color: var(--link-color); font-weight: 700; text-decoration: none; }\r\n.pagination .pagination__next, .pagination .pagination__prev { font-size: 0; background: var(--primary-color); color: #fff; text-decoration: none; margin-left: 15px; }\r\n.pagination .pagination__prev { margin: 0 15px 0 0; }\r\n.pagination__next::after { content: \"\\203A\"; font-size: 22px; line-height: 1; }\r\n.pagination__prev::before { content: \"\\2039\"; font-size: 22px; line-height: 1; }\r\n.page-section--light .pagination a, .page-section--light .pagination__current { color: #fff; }\r\n.page-section--light .pagination__current { border-color: #fff; }\r\n\r\n/* ---------- Home: \"Over mij\"; Mijn verhalen section ---------- */\r\n.p2f-about { padding: 114px 0 108px; }\r\n.p2f-archive { padding: 32px 0 40px; }\r\n.page-section--light .rich-text h2 { color: #fff; font-size: 30px; }\r\n.page-section--light .rich-text a { color: #440e0e; font-weight: 700; }\r\n\r\n/* ---------- Category pages: breadcrumb above the tiles ---------- */\r\n.p2f-category { padding: 37.5px 0 40px; }\r\n.breadcrumb { gap: 0 .3em; color: var(--text-color); font-size: 15px; }\r\n.breadcrumb li + li::before { margin-right: .3em; color: var(--text-color); }\r\n.breadcrumb a, .breadcrumb a:hover { color: var(--link-color); text-decoration: underline; text-underline-offset: 2px; }\r\n.p2f-category .block-breadcrumb { margin-bottom: 0; }\r\n\r\n/* ---------- Story pages ---------- */\r\n.is-post .site-main { display: flex; flex-direction: column; padding-top: 0; }\r\n.is-post .site-main > * { width: 100%; }\r\n.post-breadcrumb { margin: 9px auto 0; padding: 0 23px; }\r\n.post-header { margin: 15px auto 0; }\r\n.post-header__category { display: none; }\r\n.post-header__title { margin: 0 0 4px; color: var(--title-color); font-size: 38px; line-height: 1.3; font-weight: 400; }\r\n.post-header--date-below .post-header__date { margin: 0; color: var(--text-color); font-size: 15px; font-weight: 400; text-transform: none; letter-spacing: 0; }\r\n.is-post .site-main > .page-section { padding: 15px 0 0; }\r\n/* previous / next: a line above, links in italics, before the comments */\r\n.post-nav { order: 1; margin-top: 45px; padding-top: 30px; border-top: 0; }\r\n.is-post .post-nav { position: relative; background: linear-gradient(#d1d1d1, #d1d1d1) no-repeat calc(var(--block-spacing) + 8px) 0 / calc(100% - 2 * (var(--block-spacing) + 8px)) 1px; }\r\n.post-nav__label { display: none; }\r\n.post-nav__title { font-weight: 400; font-style: italic; color: var(--link-color); text-decoration: underline; text-underline-offset: 2px; }\r\n.post-nav__prev .post-nav__title::before { content: \"\\00AB \"; }\r\n.post-nav__next .post-nav__title::after { content: \" \\00BB\"; }\r\n.is-post .site-main > :last-child, .post-comments { padding-bottom: 60px; }\r\n.is-post .site-main:has(.post-comments) > .post-nav { padding-bottom: 0; }\r\n/* comments (\"Reacties\") */\r\n.post-comments { order: 2; margin-top: 25px; }\r\n.post-comments__title { margin: 0 0 15px; color: var(--title-color); font-size: 30px; font-weight: 400; line-height: 1.3; }\r\n.comment { display: flex; flex-direction: column; gap: 4px; padding: 15px; margin-bottom: 15px; border: 1px solid #b5b5b5; border-radius: 3px; }\r\n.comment__meta { display: contents; }\r\n.comment__name { font-size: 15px; font-weight: 700; color: var(--text-color); line-height: 1.6; }\r\n.comment__text { order: 1; font-size: 15px; }\r\n.comment__date { order: 2; margin-top: 4px; font-size: 13px; color: #ababab; }\r\n\r\n/* ---------- Contact form ---------- */\r\n.p2f-contact { padding: 72px 0 52px; }\r\n.p2f-contact .form { display: grid; gap: 29px; }\r\n.block-form--labels-left .form__field:not(.form__field--checkbox) { grid-template-columns: 33.333% minmax(0, 500px); gap: 0; }\r\n.block-form--labels-left .form__field--checkbox, .block-form--labels-left .form__actions { margin-left: 33.333%; }\r\n.form__field label { padding-top: 12px; font-size: 15px; font-weight: 400; }\r\n.form__required { color: inherit; font-size: 11px; vertical-align: 4px; }\r\n.form__field input:not([type=\"checkbox\"]), .form__field textarea { padding: 13px 14px; border: 1px solid #b5b5b5; border-radius: 0; }\r\n.form__field textarea { height: 124px; min-height: 112px; resize: vertical; }\r\n.form__field input:focus, .form__field textarea:focus { outline: none; border-color: var(--primary-color); }\r\n.form__field--checkbox label { align-items: center; gap: 12px; padding: 0 0 0 5px; }\r\n.form__field--checkbox input { width: 16px; height: 16px; accent-color: var(--primary-color); }\r\n.form__actions .block-button__link { padding: 11px 18px; border: 0; border-radius: 7.5px; background: var(--primary-color); color: #fff; font-size: 15px; font-weight: 400; box-shadow: none; }\r\n.form__actions .block-button__link:hover { background: #e68484; transform: none; }\r\n\r\n/* ---------- Search page ---------- */\r\n.p2f-search-page { padding: 10px 0 40px; }\r\n.search-results__title { margin: 15px 0; font-family: var(--heading-font); font-weight: 400; font-size: 38px; color: var(--title-color); }\r\n.search-form { max-width: 500px; gap: 0; }\r\n.search-form input { border: 1px solid var(--primary-color); border-right: 0; border-radius: 4px 0 0 4px; }\r\n.search-form button { border-radius: 0 4px 4px 0; }\r\n.p2f-search-page .rich-text h1 { margin: 15px 0 0; font-size: 38px; font-weight: 400; color: var(--title-color); }\r\n.search-results__title { display: none; }\r\n.search-results__count { margin: 15px 0; }\r\n.search-results__list { margin: 0; padding: 0; list-style: none; }\r\n.search-result { padding: 0 0 15px; }\r\n.search-result__title { display: block; font-family: var(--heading-font); font-size: 30px; line-height: 1.3; color: #d94545; text-decoration: none; }\r\n.search-result__title:hover { color: #d94545; text-decoration: underline; }\r\n.search-result__date { display: block; font-size: 15px; color: var(--text-color); }\r\n.search-result__excerpt { margin: 7px 0 0; }\r\n\r\n/* ---------- Footer ---------- */\r\n.site-footer { position: relative; border-top: 0; background: #cacaca; color: #000; font-size: 15px; }\r\n.site-footer .page-section { position: static; padding: 58px 0 26px; }\r\n.site-footer .rich-text { font-size: 15px; color: #000; }\r\n.site-footer .rich-text p { margin: 0; }\r\n.site-footer .rich-text .text-small { font-size: 10.5px; }\r\n.site-footer .social-links { gap: 9px; margin-bottom: 4px; }\r\n.site-footer .social-link { width: 30px; height: 30px; border-radius: 3px; color: #fff; }\r\n.site-footer .social-link svg { width: 17px; height: 17px; }\r\n.site-footer .social-link--facebook { background: #1877f2; }\r\n.site-footer .social-link--linkedin { background: #0a66c2; }\r\n.site-footer .social-link:hover { filter: brightness(1.1); color: #fff; }\r\n/* \"TOP\": a pink diamond on the edge of the footer */\r\n.back-to-top { position: absolute; top: -25px; left: 50%; right: auto; bottom: auto; z-index: 5; width: 50px; height: 50px; margin-left: -25px; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: 0; background: none; box-shadow: none; color: #fff; font-size: 15px; font-weight: 400; }\r\n.back-to-top::before { content: \"\"; position: absolute; inset: 0; z-index: -1; transform: rotate(45deg); background: var(--primary-color); border: 6px solid #fff; }\r\n.back-to-top:hover::before { background: #e68484; }\r\n\r\n/* ---------- Phones ---------- */\r\n@media (max-width: 720px) {\r\n  .site-header .section-columns { display: block; padding: 0 18px; }\r\n  .p2f-header .section-column { display: flex; flex-wrap: nowrap; align-items: center; padding: 0; }\r\n  .site-header .block-site-title { flex: 1 1 auto; min-width: 0; height: auto; margin: 0; padding: 20px 0 14px; }\r\n  .site-title { font-size: 34px; line-height: 1.1; }\r\n  .p2f-header .block-search { order: 1; }\r\n  .p2f-header .block-menu { order: 2; }\r\n  .p2f-header .site-search[open] > .site-search__form { position: fixed; left: 12px; right: 12px; top: 80px; width: auto; }\r\n  .p2f-header .site-search__form::before { display: none; }\r\n  .site-menu a.site-menu__button { display: inline-block; margin: 8px 13px; }\r\n  .block-menu .site-menu { padding: 8px 0 12px; }\r\n  .site-menu__sub { background: none; }\r\n  .site-menu__sub a, .site-menu__sub .site-menu__item--active > a:not([aria-current]) { color: var(--text-color); padding-left: 30px; }\r\n  .p2f-banner { height: 180px; min-height: 180px; }\r\n  .p2f-stories .blog-feed--list .blog-card { flex-direction: row; }\r\n  .p2f-stories .blog-feed--list .blog-card__media { order: 2; flex: 0 0 110px; width: 110px; }\r\n  .p2f-stories .blog-card__title, .blog-feed--tiles .blog-card__title { font-size: 24px; }\r\n  .blog-feed--tiles { grid-template-columns: minmax(0, 1fr); }\r\n  .p2f-about { padding: 50px 0; }\r\n  .block-form--labels-left .form__field:not(.form__field--checkbox) { grid-template-columns: minmax(0, 1fr); }\r\n  .block-form--labels-left .form__field--checkbox, .block-form--labels-left .form__actions { margin-left: 0; }\r\n  .form__field label { padding: 0 0 6px; }\r\n  .site-footer .rich-text .align-right { text-align: left; }\r\n}\r\n"
+    "redirects": [
+      {
+        "from": "/mijn-verhalen/op-de-vlucht",
+        "to": "op-de-vlucht.html"
+      },
+      {
+        "from": "/mijn-verhalen/onderweg",
+        "to": "onderweg.html"
+      },
+      {
+        "from": "/mijn-verhalen/in-de-vrijheid",
+        "to": "in-de-vrijheid.html"
+      },
+      {
+        "from": "/mijn-verhalen/in-de-vrijheid/2220193_weer-licht",
+        "to": "blog/weer-licht.html"
+      },
+      {
+        "from": "/mijn-verhalen/in-de-vrijheid/2220286_spiegel",
+        "to": "blog/spiegel.html"
+      },
+      {
+        "from": "/mijn-verhalen/in-de-vrijheid/2222977_buizerd",
+        "to": "blog/buizerd.html"
+      },
+      {
+        "from": "/mijn-verhalen/in-de-vrijheid/2254024_het-verhaal-van-zara",
+        "to": "blog/het-verhaal-van-zara.html"
+      },
+      {
+        "from": "/mijn-verhalen/in-de-vrijheid/2279250_bomma-berchem",
+        "to": "blog/bomma-berchem.html"
+      },
+      {
+        "from": "/mijn-verhalen/in-de-vrijheid/2289232_dochter-van-de-koning",
+        "to": "blog/dochter-van-de-koning.html"
+      },
+      {
+        "from": "/mijn-verhalen/in-de-vrijheid/2315725_zij-en-ik-1",
+        "to": "blog/zij-en-ik-1.html"
+      },
+      {
+        "from": "/mijn-verhalen/in-de-vrijheid/2455625_lifestorytelling-het-verhaal-doet-er-wel-toe",
+        "to": "blog/lifestorytelling-het-verhaal-doet-er-wel-toe.html"
+      },
+      {
+        "from": "/mijn-verhalen/in-de-vrijheid/2549777_gebed-voor-mijn-kleinkindje",
+        "to": "blog/gebed-voor-mijn-kleinkindje.html"
+      },
+      {
+        "from": "/mijn-verhalen/in-de-vrijheid/2554662_de-route-van-rust-de-vennbahn",
+        "to": "blog/de-route-van-rust-de-vennbahn.html"
+      },
+      {
+        "from": "/mijn-verhalen/in-de-vrijheid/2740458_de-libel",
+        "to": "blog/de-libel.html"
+      },
+      {
+        "from": "/mijn-verhalen/in-de-vrijheid/2866026_de-goede-herder",
+        "to": "blog/de-goede-herder.html"
+      },
+      {
+        "from": "/mijn-verhalen/in-de-vrijheid/3189649_la-bal-l-ade-des-gens-heureux",
+        "to": "blog/la-bal-l-ade-des-gens-heureux.html"
+      },
+      {
+        "from": "/mijn-verhalen/onderweg/2212452_die-kerstnacht-in-millegem",
+        "to": "blog/die-kerstnacht-in-millegem.html"
+      },
+      {
+        "from": "/mijn-verhalen/onderweg/2212518_maria",
+        "to": "blog/maria.html"
+      },
+      {
+        "from": "/mijn-verhalen/onderweg/2253956_gebroken-veerkracht",
+        "to": "blog/gebroken-veerkracht.html"
+      },
+      {
+        "from": "/mijn-verhalen/onderweg/2280713_edelhert",
+        "to": "blog/edelhert.html"
+      },
+      {
+        "from": "/mijn-verhalen/onderweg/2312286_de-prijs",
+        "to": "blog/de-prijs.html"
+      },
+      {
+        "from": "/mijn-verhalen/onderweg/2316204_advent-cherut",
+        "to": "blog/advent-cherut.html"
+      },
+      {
+        "from": "/mijn-verhalen/onderweg/2341166_weerspiegeling",
+        "to": "blog/weerspiegeling.html"
+      },
+      {
+        "from": "/mijn-verhalen/onderweg/2380799_holding-hands",
+        "to": "blog/holding-hands.html"
+      },
+      {
+        "from": "/mijn-verhalen/onderweg/2396975_mozaiek",
+        "to": "blog/mozaiek.html"
+      },
+      {
+        "from": "/mijn-verhalen/onderweg/2742272_liefde-en-trouw",
+        "to": "blog/liefde-en-trouw.html"
+      },
+      {
+        "from": "/mijn-verhalen/onderweg/2766314_dag-tegen-mensenhandel",
+        "to": "blog/dag-tegen-mensenhandel.html"
+      },
+      {
+        "from": "/mijn-verhalen/onderweg/2787582_in-antwerpen",
+        "to": "blog/in-antwerpen.html"
+      },
+      {
+        "from": "/mijn-verhalen/onderweg/3276963_zij-zij-twee-zij-drie",
+        "to": "blog/zij-zij-twee-zij-drie.html"
+      },
+      {
+        "from": "/mijn-verhalen/onderweg/3412919_als-ik-het-niet-meer-weet",
+        "to": "blog/als-ik-het-niet-meer-weet.html"
+      },
+      {
+        "from": "/mijn-verhalen/op-de-vlucht/2220242_ik-heb-niemand-nodig",
+        "to": "blog/ik-heb-niemand-nodig.html"
+      },
+      {
+        "from": "/mijn-verhalen/op-de-vlucht/2226305_geen-hoop",
+        "to": "blog/geen-hoop.html"
+      },
+      {
+        "from": "/mijn-verhalen/op-de-vlucht/2241855_eindejaarsboodschap-pen",
+        "to": "blog/eindejaarsboodschap-pen.html"
+      },
+      {
+        "from": "/mijn-verhalen/op-de-vlucht/2280794_je-was-nog-maar-vijf",
+        "to": "blog/je-was-nog-maar-vijf.html"
+      }
+    ],
+    "customCss": "/* ==========================================================================\n   On the path to freedom — theme (look of the original JouwWeb website)\n   Body: Raleway · headings: Lobster (both from Site Settings → fonts)\n   Accent #e26f6f · links #c42727 · text #737373 · content 960px\n   Every page/section/block hook below is a Pebble class (site.json v6):\n   p2f section classes, page and post body classes, built-in block markup.\n   ========================================================================== */\n:root {\n  --page-bg: #ffffff;\n  --text-color: #737373;\n  --muted-color: #737373;\n  --soft-color: #f2f2f2;\n  --line-color: rgba(115, 115, 115, .15);\n  --heading-font: var(--text-title-font);\n  --link-color: #c42727;\n  --title-color: #666666;\n  --dark-red: #6f1616;\n  --link-arrow: \" »\";\n  --breadcrumb-separator: \"»\";\n}\nhtml { scroll-behavior: smooth; }\nbody { font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased; }\n.site-main { padding-bottom: 0; }\n.rich-text p { margin: 0 0 15px; }\n.rich-text a, .rich-text a:visited { color: var(--link-color); text-underline-offset: 2px; }\n.rich-text h1, .rich-text h2, .rich-text h3 { color: var(--title-color); margin: 0 0 6px; }\n.rich-text strong { font-weight: 700; }\n.block-image__media, .block-card, .blog-card { border-radius: 0; }\n.block-image__media { background: none; }\n\n/* ---------- Header: the name (scrolls away), then the menu row (stays on screen) ---------- */\n.site-header-intro, .site-header { background: #fff; }\n.site-header { border-bottom: 0; }\n.site-header-intro .page-section, .site-header .page-section { padding: 0; }\n.site-header .section-columns { border-bottom: 1px solid var(--line-color); }\n.site-header-intro .section-column, .site-header .section-column { gap: 0; }\n.site-header-intro .block-site-title { height: 113px; padding: 40px 0 0; align-items: flex-start; }\n.site-title { font-family: var(--heading-font); font-weight: 400; font-size: 52.5px; line-height: 44px; color: var(--title-color); }\n.site-title:hover { color: var(--title-color); }\n.site-header .block-menu { padding: 15px 0 15px 15px; }\n\n.site-menu { gap: 0; font-size: 16px; line-height: 1.6; }\n.site-menu a { padding: 5px 13px; border-radius: 0; color: var(--text-color); }\n.site-menu a:hover { background: none; color: var(--primary-color); }\n.site-menu > .site-menu__item--active > a,\n.site-menu > .site-menu__item > a[aria-current=\"page\"] { background: var(--primary-color); color: #fff; font-weight: 700; }\n.site-menu__item--has-sub > a::after { content: \"\\25BE\"; display: inline-block; font-size: 11px; margin-left: 12px; vertical-align: 2px; }\n.site-menu__sub { min-width: 100%; padding: 0; border: 0; border-radius: 0; box-shadow: none; background: rgba(0, 0, 0, .8); font-size: 14px; line-height: 1.6; }\n.site-menu__sub a, .site-menu__sub .site-menu__item--active > a:not([aria-current]) { padding: 5px 13px; border-radius: 0; color: #fff; font-weight: 400; background: none; }\n.site-menu__sub a:hover, .site-menu__sub a[aria-current=\"page\"] { background: var(--primary-color); color: #fff; }\n.site-menu a.site-menu__button { margin-left: 66px; border-radius: 7.5px; background: var(--primary-color); color: #fff; font-weight: 400; }\n.site-menu > .site-menu__item > a.site-menu__button[aria-current=\"page\"] { background: var(--primary-color); font-weight: 400; }\n.site-menu a.site-menu__button:hover { filter: none; background: #e68484; color: #fff; }\n\n/* search: a magnifier between \"Contact\" and the Mozaïek button */\n.site-menu .site-search__toggle { width: auto; height: 34px; padding: 0 13px; border-radius: 0; color: var(--text-color); }\n.site-menu .site-search__toggle:hover { background: none; color: var(--primary-color); }\n.site-menu .site-search__toggle svg { width: 18px; height: 18px; }\n.site-menu .site-search[open] > .site-search__toggle { background: var(--primary-color); color: #fff; }\n.site-menu .site-search[open] > .site-search__form { left: -2px; right: auto; top: calc(100% + 12px); z-index: 50; width: 340px; gap: 0; padding: 10px; border: 0; border-radius: 5px; box-shadow: 0 6px 24px rgba(0, 0, 0, .2); }\n.site-menu .site-search__form::before { content: \"\"; position: absolute; top: -6px; left: 22px; border: 6px solid transparent; border-top: 0; border-bottom-color: #fff; }\n.site-menu .site-search__form input { padding: 8px 12px; font-size: 15px; border: 1px solid var(--primary-color); border-right: 0; border-radius: 4px 0 0 4px; outline: none; }\n.site-menu .site-search__form button { padding: 0 14px; border-radius: 0 4px 4px 0; }\n\n@media (min-width: 721px) {\n  /* thin lines between the items: Home | Mijn verhalen | Contact | search |  Mozaïek button */\n  .site-menu > .site-menu__item { display: flex; align-items: center; }\n  .site-menu > .site-menu__item + .site-menu__item:not(.site-menu__item--button)::before,\n  .site-menu > .site-menu__item--search::after { content: \"\"; width: 1px; height: 26px; margin-right: 1px; background: var(--line-color); }\n  .site-menu > .site-menu__item--active::before,\n  .site-menu > .site-menu__item--active + .site-menu__item::before { visibility: hidden; }\n  .site-menu > .site-menu__item--search::after { margin: 0 0 0 1px; }\n}\n\n/* ---------- Home: the list of stories ---------- */\n.p2f-stories .blog-feed--list .blog-card { gap: 15px; padding: 0 0 15px; border: 0; color: var(--text-color); }\n.p2f-stories .blog-feed--list .blog-card__media { border-radius: 0; }\n.p2f-stories .blog-card__body { display: flex; flex-direction: column; }\n.p2f-stories .blog-card__title { margin: 0; font-family: var(--heading-font); font-weight: 400; font-size: 30px; line-height: 1.3; color: #d94545; }\n.p2f-stories .blog-feed--list .blog-card:hover .blog-card__title { color: #d94545; text-decoration: underline; }\n.p2f-stories .blog-card__date { display: block; margin: 0; color: var(--text-color); font-size: 15px; font-weight: 400; text-transform: none; letter-spacing: 0; line-height: 1.6; }\n.p2f-stories .blog-card__excerpt { margin: 7px 0 15px; color: var(--text-color); font-size: 15px; line-height: 1.6; }\n.p2f-stories .blog-card__more { align-self: flex-start; margin: 0; color: var(--link-color); font-weight: 400; text-decoration: underline; text-underline-offset: 2px; }\n\n/* ---------- Tiles: Mijn verhalen (grouped by month) and the category pages ---------- */\n.blog-feed--tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }\n.blog-feed--tiles .blog-card { background: #000; box-shadow: none; }\n.blog-feed--tiles .blog-card:hover { transform: none; box-shadow: none; }\n.blog-feed--tiles .blog-card__body { display: flex; flex-direction: column; padding: 15px; background: linear-gradient(0deg, rgba(0, 0, 0, .5), rgba(0, 0, 0, .25) 30%, rgba(0, 0, 0, 0)); }\n.blog-feed--tiles .blog-card__date { color: #fff; font-size: 15px; font-weight: 400; text-transform: none; letter-spacing: 0; line-height: 1.6; }\n.blog-feed--tiles .blog-card__title { margin: 0; font-family: var(--heading-font); font-weight: 400; font-size: 30px; line-height: 1.3; color: #fff; text-shadow: 0 1px 4px rgba(0, 0, 0, .3); }\n.blog-feed--tiles .blog-card:hover .blog-card__title { color: #fff; text-decoration: underline; }\n.blog-feed__group { margin: 0; padding: 4.5px 15px; background: var(--dark-red); color: #efafaf; font-family: var(--font-family); font-size: 15px; font-weight: 400; line-height: 1.6; }\n.blog-feed__group:not(:first-child) { margin-top: 0; }\n\n/* page numbers */\n.pagination { gap: 15px; margin: 15px 0 0; }\n.pagination__pages { gap: 15px; }\n.pagination a, .pagination__current { min-width: 28px; height: 34px; padding: 0 9px; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 7.5px; color: var(--link-color); font-size: 15px; text-decoration: underline; }\n.pagination a:hover { color: var(--link-color); }\n.pagination__current { border: 2px solid var(--link-color); background: none; color: var(--link-color); font-weight: 700; text-decoration: none; }\n.pagination--arrows .pagination__next, .pagination--arrows .pagination__prev { min-width: 28px; background: var(--primary-color); color: #fff; text-decoration: none; font-size: 22px; line-height: 1; margin-left: 15px; }\n.pagination--arrows .pagination__prev { margin: 0 15px 0 0; }\n.page-section--light .pagination a, .page-section--light .pagination__current { color: #fff; }\n.page-section--light .pagination__current { border-color: #fff; }\n\n/* ---------- Home: \"Over mij\"; Mijn verhalen section ---------- */\n.p2f-about { padding: 114px 0 108px; }\n.p2f-archive { padding: 32px 0 40px; }\n.page-section--light .rich-text h2 { color: #fff; font-size: 30px; }\n.page-section--light .rich-text a { color: #440e0e; font-weight: 700; }\n\n/* ---------- Category pages: breadcrumb above the tiles ---------- */\n.p2f-category { padding: 37.5px 0 40px; }\n.breadcrumb { gap: 0 .3em; color: var(--text-color); font-size: 15px; }\n.breadcrumb li + li::before { margin-right: .3em; color: var(--text-color); }\n.breadcrumb a, .breadcrumb a:hover { color: var(--link-color); text-decoration: underline; text-underline-offset: 2px; }\n.p2f-category .block-breadcrumb { margin-bottom: 0; }\n\n/* ---------- Story pages ---------- */\n.is-post .site-main { display: flex; flex-direction: column; padding-top: 0; }\n.is-post .site-main > * { width: 100%; }\n.post-breadcrumb { margin: 9px auto 0; padding: 0 23px; }\n.post-header { margin: 15px auto 0; }\n.post-header__category { display: none; }\n.post-header__title { margin: 0 0 4px; color: var(--title-color); font-size: 38px; line-height: 1.3; font-weight: 400; }\n.post-header--date-below .post-header__date { margin: 0; color: var(--text-color); font-size: 15px; font-weight: 400; text-transform: none; letter-spacing: 0; }\n.is-post .site-main > .page-section { padding: 15px 0 0; }\n/* previous / next (Pebble: before the comments, titles only): a line above, links in italics */\n.post-nav { margin-top: 45px; padding-top: 30px; border-top: 0; }\n.is-post .post-nav { background: linear-gradient(#d1d1d1, #d1d1d1) no-repeat calc(var(--block-spacing) + 8px) 0 / calc(100% - 2 * (var(--block-spacing) + 8px)) 1px; }\n.post-nav__title { color: var(--link-color); text-decoration: underline; text-underline-offset: 2px; }\n.is-post .site-main > :last-child { padding-bottom: 60px; }\n/* comments (\"Reacties\") */\n.post-nav + .post-comments { margin-top: 25px; }\n.post-comments__title { margin: 0 0 15px; color: var(--title-color); font-size: 30px; font-weight: 400; line-height: 1.3; }\n.comment { display: flex; flex-direction: column; gap: 4px; padding: 15px; margin-bottom: 15px; border: 1px solid #b5b5b5; border-radius: 3px; }\n.comment__meta { display: contents; }\n.comment__name { font-size: 15px; font-weight: 700; color: var(--text-color); line-height: 1.6; }\n.comment__text { order: 1; font-size: 15px; }\n.comment__date { order: 2; margin-top: 4px; font-size: 13px; color: #ababab; }\n\n/* ---------- Contact form ---------- */\n.p2f-contact { padding: 72px 0 52px; }\n.p2f-contact .form { display: grid; gap: 29px; }\n.block-form--labels-left .form__field:not(.form__field--checkbox) { grid-template-columns: 33.333% minmax(0, 500px); gap: 0; }\n.block-form--labels-left .form__field--checkbox, .block-form--labels-left .form__actions { margin-left: 33.333%; }\n.form__field label { padding-top: 12px; font-size: 15px; font-weight: 400; }\n.form__required { color: inherit; font-size: 11px; vertical-align: 4px; }\n.form__field input:not([type=\"checkbox\"]), .form__field textarea { padding: 13px 14px; border: 1px solid #b5b5b5; border-radius: 0; }\n.form__field textarea { height: 124px; min-height: 112px; resize: vertical; }\n.form__field input:focus, .form__field textarea:focus { outline: none; border-color: var(--primary-color); }\n.form__field--checkbox label { align-items: center; gap: 12px; padding: 0 0 0 5px; }\n.form__field--checkbox input { width: 16px; height: 16px; accent-color: var(--primary-color); }\n.form__actions .block-button__link { padding: 11px 18px; border: 0; border-radius: 7.5px; background: var(--primary-color); color: #fff; font-size: 15px; font-weight: 400; box-shadow: none; }\n.form__actions .block-button__link:hover { background: #e68484; transform: none; }\n\n/* ---------- Search page ---------- */\n.p2f-search-page { padding: 10px 0 40px; }\n.search-results__title { margin: 15px 0; font-family: var(--heading-font); font-weight: 400; font-size: 38px; color: var(--title-color); }\n.search-form { max-width: 500px; gap: 0; }\n.search-form input { border: 1px solid var(--primary-color); border-right: 0; border-radius: 4px 0 0 4px; }\n.search-form button { border-radius: 0 4px 4px 0; }\n.p2f-search-page .rich-text h1 { margin: 15px 0 0; font-size: 38px; font-weight: 400; color: var(--title-color); }\n.search-results__title { display: none; }\n.search-results__count { margin: 15px 0; }\n.search-results__list { margin: 0; padding: 0; list-style: none; }\n.search-result { padding: 0 0 15px; }\n.search-result__title { display: block; font-family: var(--heading-font); font-size: 30px; line-height: 1.3; color: #d94545; text-decoration: none; }\n.search-result__title:hover { color: #d94545; text-decoration: underline; }\n.search-result__date { display: block; font-size: 15px; color: var(--text-color); }\n.search-result__excerpt { margin: 7px 0 0; }\n\n/* ---------- Footer ---------- */\n.site-footer { position: relative; border-top: 0; background: #cacaca; color: #000; font-size: 15px; }\n.site-footer .page-section { position: static; padding: 58px 0 26px; }\n.site-footer .rich-text { font-size: 15px; color: #000; }\n.site-footer .rich-text p { margin: 0; }\n.site-footer .rich-text .text-small { font-size: 10.5px; }\n.site-footer .social-links { gap: 9px; margin-bottom: 4px; }\n.site-footer .social-link { width: 30px; height: 30px; border-radius: 3px; color: #fff; }\n.site-footer .social-link svg { width: 17px; height: 17px; }\n.site-footer .social-link--facebook { background: #1877f2; }\n.site-footer .social-link--linkedin { background: #0a66c2; }\n.site-footer .social-link:hover { filter: brightness(1.1); color: #fff; }\n/* \"TOP\": a pink diamond on the edge of the footer */\n.back-to-top { position: absolute; top: -25px; left: 50%; right: auto; bottom: auto; z-index: 5; width: 50px; height: 50px; margin-left: -25px; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: 0; background: none; box-shadow: none; color: #fff; font-size: 15px; font-weight: 400; }\n.back-to-top::before { content: \"\"; position: absolute; inset: 0; z-index: -1; transform: rotate(45deg); background: var(--primary-color); border: 6px solid #fff; }\n.back-to-top:hover::before { background: #e68484; }\n\n/* ---------- Phones ---------- */\n@media (max-width: 720px) {\n  /* the name on the left, the menu button on its right (the menu row has no height of its own) */\n  .site-header-intro .section-columns { display: block; padding: 0 18px; border-bottom: 1px solid var(--line-color); }\n  .site-header-intro .block-site-title { height: auto; padding: 20px 60px 14px 0; }\n  .site-title { font-size: 34px; line-height: 1.1; }\n  .site-header .section-columns { display: block; border: 0; }\n  .site-header .block-menu { padding: 0; }\n  .site-header .site-menu__burger { position: absolute; right: 14px; bottom: calc(100% + 24px); }\n  .site-menu .site-search__form::before { display: none; }\n  .site-menu__item--search { padding: 8px 13px; }\n  .site-menu a.site-menu__button { display: inline-block; margin: 8px 13px; }\n  .block-menu .site-menu { padding: 8px 0 12px; }\n  .site-menu__sub { background: none; }\n  .site-menu__sub a, .site-menu__sub .site-menu__item--active > a:not([aria-current]) { color: var(--text-color); padding-left: 30px; }\n  .p2f-banner { height: 180px; min-height: 180px; }\n  .p2f-stories .blog-feed--list .blog-card { flex-direction: row; }\n  .p2f-stories .blog-feed--list .blog-card__media { order: 2; flex: 0 0 110px; width: 110px; }\n  .p2f-stories .blog-card__title, .blog-feed--tiles .blog-card__title { font-size: 24px; }\n  .blog-feed--tiles { grid-template-columns: minmax(0, 1fr); }\n  .p2f-about { padding: 50px 0; }\n  .block-form--labels-left .form__field:not(.form__field--checkbox) { grid-template-columns: minmax(0, 1fr); }\n  .block-form--labels-left .form__field--checkbox, .block-form--labels-left .form__actions { margin-left: 0; }\n  .form__field label { padding: 0 0 6px; }\n  .site-footer .rich-text .align-right { text-align: left; }\n}\n"
   },
   "blogPage": "mijn-verhalen.html",
   "pages": [
@@ -140,6 +286,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 372,
+            "heightMode": "exact",
             "padding": "none",
             "anchor": "",
             "className": "p2f-banner p2f-banner--home"
@@ -166,6 +313,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": "p2f-stories"
@@ -195,7 +343,10 @@
                     "showCategory": false,
                     "showExcerpt": true,
                     "showReadMore": true,
-                    "readMoreLabel": ""
+                    "readMoreLabel": "",
+                    "dateFormat": "short",
+                    "datePosition": "below",
+                    "pagerStyle": "arrows"
                   }
                 }
               ]
@@ -213,6 +364,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "over-mij",
             "className": "p2f-about"
@@ -284,6 +436,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": "p2f-archive"
@@ -313,7 +466,10 @@
                     "showCategory": false,
                     "showExcerpt": false,
                     "showReadMore": false,
-                    "readMoreLabel": ""
+                    "readMoreLabel": "",
+                    "dateFormat": "short",
+                    "datePosition": "above",
+                    "pagerStyle": "arrows"
                   }
                 }
               ]
@@ -340,6 +496,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": "p2f-category"
@@ -376,7 +533,10 @@
                     "showCategory": false,
                     "showExcerpt": false,
                     "showReadMore": false,
-                    "readMoreLabel": ""
+                    "readMoreLabel": "",
+                    "dateFormat": "short",
+                    "datePosition": "above",
+                    "pagerStyle": "arrows"
                   }
                 }
               ]
@@ -403,6 +563,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": "p2f-category"
@@ -439,7 +600,10 @@
                     "showCategory": false,
                     "showExcerpt": false,
                     "showReadMore": false,
-                    "readMoreLabel": ""
+                    "readMoreLabel": "",
+                    "dateFormat": "short",
+                    "datePosition": "above",
+                    "pagerStyle": "arrows"
                   }
                 }
               ]
@@ -466,6 +630,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": "p2f-category"
@@ -502,7 +667,10 @@
                     "showCategory": false,
                     "showExcerpt": false,
                     "showReadMore": false,
-                    "readMoreLabel": ""
+                    "readMoreLabel": "",
+                    "dateFormat": "short",
+                    "datePosition": "above",
+                    "pagerStyle": "arrows"
                   }
                 }
               ]
@@ -529,6 +697,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 195,
+            "heightMode": "exact",
             "padding": "none",
             "anchor": "",
             "className": "p2f-banner p2f-banner--contact"
@@ -555,6 +724,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": "p2f-contact"
@@ -582,28 +752,32 @@
                         "name": "naam",
                         "label": "Naam",
                         "required": true,
-                        "placeholder": ""
+                        "placeholder": "",
+                        "role": ""
                       },
                       {
                         "type": "email",
                         "name": "email",
                         "label": "E-mailadres",
                         "required": true,
-                        "placeholder": ""
+                        "placeholder": "",
+                        "role": ""
                       },
                       {
                         "type": "textarea",
                         "name": "bericht",
                         "label": "Bericht",
                         "required": true,
-                        "placeholder": ""
+                        "placeholder": "",
+                        "role": ""
                       },
                       {
                         "type": "checkbox",
                         "name": "kopie",
                         "label": "Stuur mij een kopie",
                         "required": false,
-                        "placeholder": ""
+                        "placeholder": "",
+                        "role": "copy-to-sender"
                       }
                     ],
                     "submitLabel": "Verzenden",
@@ -635,6 +809,7 @@
             "valign": "center",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -706,6 +881,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": "p2f-search-page"
@@ -734,7 +910,9 @@
                   "className": "",
                   "data": {
                     "mode": "results",
-                    "placeholder": "Zoeken..."
+                    "placeholder": "Zoeken...",
+                    "icon": "outline",
+                    "dateFormat": "short"
                   }
                 }
               ]
@@ -776,6 +954,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -812,6 +991,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -874,6 +1054,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -925,6 +1106,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -961,6 +1143,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -1023,6 +1206,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -1074,6 +1258,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -1169,6 +1354,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -1356,6 +1542,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -1392,6 +1579,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -1454,6 +1642,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -1512,6 +1701,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -1548,6 +1738,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -1610,6 +1801,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -1668,6 +1860,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -1704,6 +1897,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -1766,6 +1960,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -1817,6 +2012,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -1853,6 +2049,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -1915,6 +2112,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -1979,6 +2177,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -2015,6 +2214,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -2077,6 +2277,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -2128,6 +2329,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -2190,6 +2392,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -2260,6 +2463,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -2336,6 +2540,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -2497,6 +2702,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -2559,6 +2765,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -2619,6 +2826,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -2681,6 +2889,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -2725,6 +2934,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -2787,6 +2997,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -2823,6 +3034,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -2919,6 +3131,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -2955,6 +3168,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -3017,6 +3231,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -3138,6 +3353,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -3174,6 +3390,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -3245,6 +3462,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -3296,6 +3514,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -3332,6 +3551,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -3403,6 +3623,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -3454,6 +3675,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -3490,6 +3712,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -3552,6 +3775,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -3603,6 +3827,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -3639,6 +3864,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -3701,6 +3927,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -3752,6 +3979,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -3788,6 +4016,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -3850,6 +4079,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -3901,6 +4131,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -3982,6 +4213,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -4044,6 +4276,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -4121,6 +4354,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -4157,6 +4391,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -4219,6 +4454,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -4270,6 +4506,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -4306,6 +4543,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -4383,6 +4621,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -4419,6 +4658,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -4481,6 +4721,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -4541,6 +4782,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -4577,6 +4819,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -4639,6 +4882,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -4707,6 +4951,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -4743,6 +4988,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -4870,6 +5116,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -4947,6 +5194,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -5001,6 +5249,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -5060,6 +5309,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -5137,6 +5387,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -5173,6 +5424,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -5235,6 +5487,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -5286,6 +5539,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -5322,6 +5576,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -5384,6 +5639,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -5435,6 +5691,7 @@
             "valign": "top",
             "bgPosition": "center",
             "minHeight": 0,
+            "heightMode": "min",
             "padding": "normal",
             "anchor": "",
             "className": ""
@@ -5493,9 +5750,10 @@
           "valign": "top",
           "bgPosition": "center",
           "minHeight": 0,
+          "heightMode": "min",
           "padding": "normal",
           "anchor": "",
-          "className": "p2f-header"
+          "className": "p2f-header p2f-header--title"
         },
         "columns": [
           {
@@ -5511,9 +5769,37 @@
                 "colSpan": 12,
                 "className": "",
                 "data": {}
-              },
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "s-header-1",
+        "style": {
+          "bgColor": "",
+          "bgImage": "",
+          "overlayColor": "#000000",
+          "overlayOpacity": 0,
+          "tone": "dark",
+          "valign": "top",
+          "bgPosition": "center",
+          "minHeight": 0,
+          "heightMode": "min",
+          "padding": "normal",
+          "anchor": "",
+          "className": "p2f-header p2f-header--menu"
+        },
+        "columns": [
+          {
+            "id": "c-header-1-0",
+            "width": 100,
+            "style": {
+              "bgColor": ""
+            },
+            "blocks": [
               {
-                "id": "b-header-0-0-1",
+                "id": "b-header-1-0-0",
                 "type": "menu",
                 "colSpan": 12,
                 "className": "",
@@ -5522,21 +5808,17 @@
                   "submenus": true,
                   "links": [
                     {
+                      "type": "search",
+                      "label": "",
+                      "icon": "solid"
+                    },
+                    {
+                      "type": "link",
                       "label": "Verhalenbundel Mozaïek",
                       "href": "mozaiek.html",
                       "style": "button"
                     }
                   ]
-                }
-              },
-              {
-                "id": "b-header-0-0-2",
-                "type": "search",
-                "colSpan": 12,
-                "className": "",
-                "data": {
-                  "mode": "icon",
-                  "placeholder": "Zoeken..."
                 }
               }
             ]
@@ -5558,6 +5840,7 @@
           "valign": "bottom",
           "bgPosition": "center",
           "minHeight": 0,
+          "heightMode": "min",
           "padding": "normal",
           "anchor": "",
           "className": ""

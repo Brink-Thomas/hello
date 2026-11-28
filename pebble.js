@@ -18,7 +18,8 @@
       hits.push({ it: it, score: score });
     });
     hits.sort(function (a, b) { return (b.score - a.score) || String(b.it.date).localeCompare(String(a.it.date)); });
-    var label = hits.length ? box.getAttribute('data-label-results') : box.getAttribute('data-label-none');
+    var label = !hits.length ? box.getAttribute('data-label-none')
+      : hits.length === 1 && box.getAttribute('data-label-results-one') ? box.getAttribute('data-label-results-one') : box.getAttribute('data-label-results');
     var head = document.createElement('p');
     head.className = 'search-results__count';
     head.textContent = String(label || '').replace('{n}', hits.length).replace('{q}', q);
